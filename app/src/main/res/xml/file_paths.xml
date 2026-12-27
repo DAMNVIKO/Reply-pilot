@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="invoice_cache"
+        path="invoices/" />
+    <files-path
+        name="invoice_files"
+        path="invoices/" />
+    <files-path
+        name="business_logos"
+        path="business_logos/" />
+    <files-path
+        name="sql_exports"
+        path="exports/" />
+    <cache-path
+        name="developer_exports_cache"
+        path="developer_exports/" />
+    <files-path
+        name="developer_exports_files"
+        path="developer_exports/" />
+    <external-files-path
+        name="external_downloads"
+        path="Download/" />
+</paths>

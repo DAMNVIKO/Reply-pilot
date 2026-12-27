@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ReplyPilot</string>
+    <string name="fcm_default_channel_id" translatable="false">whatsapp_order_updates</string>
+    <string name="fcm_channel_whatsapp_orders_name">WhatsApp Order Updates</string>
+    <string name="fcm_channel_whatsapp_orders_desc">Real-time customer WhatsApp orders, confirmations, and dispatch updates.</string>
+    <string name="fcm_channel_payment_alerts_name">Payment &amp; Transfer Alerts</string>
+    <string name="fcm_channel_payment_alerts_desc">Instant alerts for Paystack, Flutterwave, Monnify, bank transfers, and rider cash collections.</string>
+    <string name="fcm_channel_general_alerts_name">Workspace Alerts</string>
+    <string name="fcm_channel_general_alerts_desc">Follow-ups, handover requests, and inventory alerts.</string>
+</resources>

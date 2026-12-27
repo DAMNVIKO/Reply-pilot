@@ -1,0 +1,760 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated ReplyPilot user profile and monthly AI credit balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeBusinessId": { "type": "string" },
+        "aiPlan": { "type": "string", "enum": ["FREE", "STARTER", "PRO"] },
+        "aiCreditsUsed": { "type": "integer" },
+        "aiCreditsLimit": { "type": "integer" },
+        "aiCycleMonth": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "aiPlan", "aiCreditsUsed", "aiCreditsLimit", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Multi-tenant Nigerian business workspace, branding palette, payment, delivery, and widget settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "state": { "type": "string" },
+        "description": { "type": "string" },
+        "currency": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "brandingMode": { "type": "string", "enum": ["DEFAULT", "AUTO_LOGO", "MANUAL"] },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "brandPrimaryHex": { "type": "string" },
+        "brandSecondaryHex": { "type": "string" },
+        "brandAccentHex": { "type": "string" },
+        "defaultAiTone": { "type": "string", "enum": ["FRIENDLY", "PROFESSIONAL", "SHORT"] },
+        "customBrandVoice": { "type": "string" },
+        "businessInstructions": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "acceptedPaymentMethods": { "type": "array" },
+        "deliveryAreas": { "type": "array" },
+        "defaultDeliveryFeeKobo": { "type": "integer" },
+        "defaultDeliveryInstructions": { "type": "string" },
+        "whatsappConnected": { "type": "boolean" },
+        "whatsappBusinessAccountId": { "type": "string" },
+        "whatsappPhoneNumberId": { "type": "string" },
+        "whatsappMetaLinkPhone": { "type": "string" },
+        "whatsappMetaLinkPrefill": { "type": "string" },
+        "whatsappMetaLinkCampaignTag": { "type": "string" },
+        "widgetIncludeWhatsappMetaLink": { "type": "boolean" },
+        "paymentGatewayProvider": { "type": "string", "enum": ["NONE", "PAYSTACK", "FLUTTERWAVE", "MONNIFY"] },
+        "paymentGatewayEnabled": { "type": "boolean" },
+        "paymentGatewayLiveMode": { "type": "boolean" },
+        "paymentGatewayPublicKey": { "type": "string" },
+        "paymentGatewayMerchantId": { "type": "string" },
+        "paymentGatewayCheckoutUrl": { "type": "string" },
+        "widgetEnabled": { "type": "boolean" },
+        "widgetWelcomeMessage": { "type": "string" },
+        "widgetAllowedDomain": { "type": "string" },
+        "widgetKey": { "type": "string" },
+        "widgetPrimaryHex": { "type": "string" },
+        "widgetPosition": { "type": "string", "enum": ["BOTTOM_RIGHT", "BOTTOM_LEFT"] },
+        "widgetThemeStyle": { "type": "string", "enum": ["MATCH_BRAND", "LIGHT", "DARK"] },
+        "widgetLauncherLabel": { "type": "string" },
+        "widgetTitle": { "type": "string" },
+        "widgetShowBranding": { "type": "boolean" },
+        "widgetAutoChatbotEnabled": { "type": "boolean" },
+        "widgetHandoverKeywords": { "type": "array" },
+        "widgetHighValueThresholdKobo": { "type": "integer" },
+        "widgetOfflineGreeting": { "type": "string" },
+        "notifyLowStock": { "type": "boolean" },
+        "notifyOverduePayments": { "type": "boolean" },
+        "notifyFollowups": { "type": "boolean" },
+        "notifyNewEnquiries": { "type": "boolean" },
+        "notifyNewOrders": { "type": "boolean" },
+        "notifyRiderRemittance": { "type": "boolean" },
+        "pushWhatsappOrders": { "type": "boolean" },
+        "pushPaymentAlerts": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "name", "category", "currency", "brandingMode", "themeMode", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Business staff member, role permissions, working schedule, and availability.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "SALES_REP", "INVENTORY_MANAGER", "ACCOUNTANT", "DELIVERY_MANAGER"] },
+        "availability": { "type": "string", "enum": ["AVAILABLE", "BUSY", "ON_LEAVE", "OFFLINE"] },
+        "workingHours": { "type": "string" },
+        "leaveNote": { "type": "string" },
+        "activeWorkload": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "role", "availability", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile with Nigerian contact details, social handles, and computed transaction totals.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsappContact": { "type": "string" },
+        "instagramHandle": { "type": "string" },
+        "tiktokHandle": { "type": "string" },
+        "address": { "type": "string" },
+        "state": { "type": "string" },
+        "tags": { "type": "array" },
+        "privateNotes": { "type": "string" },
+        "totalOrders": { "type": "integer" },
+        "totalSpentKobo": { "type": "integer" },
+        "totalPaidKobo": { "type": "integer" },
+        "outstandingBalanceKobo": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "phone", "totalOrders", "totalSpentKobo", "totalPaidKobo", "outstandingBalanceKobo", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Unified customer conversation across WhatsApp, Instagram, TikTok, or Website Chat.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "channel": { "type": "string", "enum": ["WHATSAPP", "INSTAGRAM", "TIKTOK", "WEBSITE_CHAT"] },
+        "status": { "type": "string", "enum": ["NEW", "REPLIED", "AWAITING_CUSTOMER", "CLOSED"] },
+        "handoverState": { "type": "string", "enum": ["AI_ASSISTED", "HANDOVER_REQUESTED", "HUMAN_ACTIVE", "RESOLVED"] },
+        "handoverSummary": { "type": "string" },
+        "assignedStaffId": { "type": "string" },
+        "assignedStaffName": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerName", "channel", "status", "handoverState", "unreadCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message or internal note inside a conversation.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "conversationId": { "type": "string" },
+        "senderType": { "type": "string", "enum": ["CUSTOMER", "STAFF", "AI_DRAFT", "SYSTEM"] },
+        "senderName": { "type": "string" },
+        "body": { "type": "string" },
+        "channel": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["LOCAL_ENTRY", "QUEUED", "SENT", "DELIVERED", "READ", "AWAITING_API_SETUP"] },
+        "internalNote": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "conversationId", "senderType", "body", "deliveryStatus", "internalNote", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Sales lead tracked through pipeline stages and buying intent classification.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "sourceChannel": { "type": "string" },
+        "interestDescription": { "type": "string" },
+        "buyingIntent": { "type": "string", "enum": ["READY_TO_BUY", "INTERESTED", "COMPARING_PRICES", "ASKING_QUESTIONS", "NOT_INTERESTED"] },
+        "estimatedValueKobo": { "type": "integer" },
+        "stage": { "type": "string", "enum": ["NEW", "CONTACTED", "INTERESTED", "NEGOTIATING", "WON", "LOST"] },
+        "nextFollowUpDate": { "type": "string" },
+        "assignedStaffName": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerName", "phone", "sourceChannel", "buyingIntent", "estimatedValueKobo", "stage", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with selling/cost prices in kobo and stock threshold.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "sellingPriceKobo": { "type": "integer" },
+        "costPriceKobo": { "type": "integer" },
+        "availableQty": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "publicListingEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "sku", "category", "sellingPriceKobo", "costPriceKobo", "availableQty", "lowStockThreshold", "publicListingEnabled", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable inventory adjustment or order deduction ledger entry.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "deltaQty": { "type": "integer" },
+        "previousQty": { "type": "integer" },
+        "newQty": { "type": "integer" },
+        "reason": { "type": "string" },
+        "referenceOrderId": { "type": "string" },
+        "performedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "productId", "productName", "deltaQty", "previousQty", "newQty", "reason", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with line items, payment totals, delivery details, and atomic stock deduction flag.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalKobo": { "type": "integer" },
+        "discountKobo": { "type": "integer" },
+        "deliveryFeeKobo": { "type": "integer" },
+        "deliveryExpenseKobo": { "type": "integer" },
+        "totalKobo": { "type": "integer" },
+        "amountPaidKobo": { "type": "integer" },
+        "outstandingKobo": { "type": "integer" },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "DISPATCHED", "COMPLETED", "CANCELLED"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PARTIALLY_PAID", "PAID", "REFUNDED"] },
+        "paymentMethod": { "type": "string", "enum": ["BANK_TRANSFER", "CASH", "POS", "PAY_ON_DELIVERY", "ONLINE_GATEWAY"] },
+        "deliveryAddress": { "type": "string" },
+        "deliveryState": { "type": "string" },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "deliveryStatus": { "type": "string" },
+        "courierName": { "type": "string" },
+        "trackingToken": { "type": "string" },
+        "assignedStaffName": { "type": "string" },
+        "stockDeducted": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderNumber", "customerName", "totalKobo", "amountPaidKobo", "outstandingKobo", "orderStatus", "paymentStatus", "paymentMethod", "stockDeducted", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Individual payment or refund transaction linked to an order and customer.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amountKobo": { "type": "integer" },
+        "method": { "type": "string", "enum": ["BANK_TRANSFER", "CASH", "POS", "PAY_ON_DELIVERY", "ONLINE_GATEWAY"] },
+        "kind": { "type": "string", "enum": ["PAYMENT", "REFUND"] },
+        "reference": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderId", "orderNumber", "customerName", "amountKobo", "method", "kind", "createdAt", "updatedAt"]
+    },
+    "Rider": {
+      "title": "Rider",
+      "description": "Delivery rider profile, live GPS coordinates across Lagos & Abuja, and reconciled POD cash balances.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "riderCode": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "hubArea": { "type": "string" },
+        "dispatchCity": { "type": "string" },
+        "currentZone": { "type": "string" },
+        "trackingStatus": { "type": "string", "enum": ["AVAILABLE", "EN_ROUTE", "AT_DROPOFF", "RETURNING", "OFF_DUTY"] },
+        "vehicleType": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "speedKmh": { "type": "integer" },
+        "lastPingMillis": { "type": "integer" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "notes": { "type": "string" },
+        "expectedCashKobo": { "type": "integer" },
+        "collectedCashKobo": { "type": "integer" },
+        "remittedCashKobo": { "type": "integer" },
+        "outstandingBalanceKobo": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "riderCode", "name", "phone", "active", "expectedCashKobo", "collectedCashKobo", "remittedCashKobo", "outstandingBalanceKobo", "createdAt", "updatedAt"]
+    },
+    "DeliveryRecord": {
+      "title": "DeliveryRecord",
+      "description": "Pay on Delivery dispatch, live route tracking, and cash remittance ledger record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryCity": { "type": "string" },
+        "deliveryZone": { "type": "string" },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "riderId": { "type": "string" },
+        "riderName": { "type": "string" },
+        "expectedCashKobo": { "type": "integer" },
+        "actualCollectedKobo": { "type": "integer" },
+        "remittedAmountKobo": { "type": "integer" },
+        "outstandingRiderBalanceKobo": { "type": "integer" },
+        "ledgerStatus": { "type": "string", "enum": ["ASSIGNED", "DISPATCHED", "DELIVERED", "CASH_COLLECTED", "PARTIALLY_REMITTED", "FULLY_REMITTED"] },
+        "etaMinutes": { "type": "integer" },
+        "dispatchedAtMillis": { "type": "integer" },
+        "deliveredAtMillis": { "type": "integer" },
+        "trackingNote": { "type": "string" },
+        "collectedAtMillis": { "type": "integer" },
+        "remittedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderId", "orderNumber", "customerName", "riderId", "riderName", "expectedCashKobo", "actualCollectedKobo", "remittedAmountKobo", "outstandingRiderBalanceKobo", "ledgerStatus", "createdAt", "updatedAt"]
+    },
+    "FollowUp": {
+      "title": "FollowUp",
+      "description": "Customer reminder and scheduled callback task.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dueDateIso": { "type": "string" },
+        "dueTime": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "assignedStaffName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "OVERDUE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerName", "title", "dueDateIso", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "QuickReply": {
+      "title": "QuickReply",
+      "description": "Saved business reply snippet for Inbox and AI Drafter.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "title", "category", "body", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service appointment booking with slot conflict protection.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "bookingDateIso": { "type": "string" },
+        "slotTime": { "type": "string" },
+        "staffName": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "RESCHEDULED", "COMPLETED", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerName", "serviceName", "durationMinutes", "bookingDateIso", "slotTime", "status", "createdAt", "updatedAt"]
+    },
+    "CartRecovery": {
+      "title": "CartRecovery",
+      "description": "Abandoned cart / unfinished order recovery record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "estimatedValueKobo": { "type": "integer" },
+        "recoveryStatus": { "type": "string", "enum": ["ABANDONED", "DRAFT_READY", "REMINDER_SENT", "RECOVERED", "DISMISSED"] },
+        "recoveredOrderId": { "type": "string" },
+        "consentGiven": { "type": "boolean" },
+        "lastActivityIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "customerName", "itemsSummary", "estimatedValueKobo", "recoveryStatus", "consentGiven", "createdAt", "updatedAt"]
+    },
+    "AiUsageLog": {
+      "title": "AiUsageLog",
+      "description": "Auditable AI generation credit deduction log.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "feature": { "type": "string" },
+        "creditsUsed": { "type": "integer" },
+        "modelUsed": { "type": "string" },
+        "promptSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "feature", "creditsUsed", "modelUsed", "createdAt", "updatedAt"]
+    },
+    "AutoReplyRule": {
+      "title": "AutoReplyRule",
+      "description": "AI-powered WhatsApp auto-reply rule with custom triggers and Gemini-generated response.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "ruleName": { "type": "string" },
+        "triggerKeywords": { "type": "array" },
+        "matchType": { "type": "string", "enum": ["KEYWORDS", "ALL_KEYWORDS", "EXACT_PHRASE", "INTENT_CATEGORY"] },
+        "replyMode": { "type": "string", "enum": ["GEMINI_DYNAMIC", "GEMINI_DRAFTED_STATIC"] },
+        "tone": { "type": "string", "enum": ["FRIENDLY", "PROFESSIONAL", "SHORT"] },
+        "aiInstruction": { "type": "string" },
+        "responseTemplate": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "onlyAfterHours": { "type": "boolean" },
+        "handoverAfterReply": { "type": "boolean" },
+        "priority": { "type": "integer" },
+        "triggerCount": { "type": "integer" },
+        "lastTriggeredIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "ruleName", "triggerKeywords", "matchType", "replyMode", "tone", "responseTemplate", "enabled", "onlyAfterHours", "handoverAfterReply", "priority", "triggerCount", "createdAt", "updatedAt"]
+    },
+    "BusinessExpense": {
+      "title": "BusinessExpense",
+      "description": "Operating expense record for Profit Tracker calculations.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["INVENTORY_RESTOCK", "LOGISTICS_FUEL", "MARKETING_ADS", "RENT_UTILITIES", "PACKAGING_SUPPLIES", "STAFF_PAYROLL", "SOFTWARE_OTHER"] },
+        "amountKobo": { "type": "integer" },
+        "expenseDateIso": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "title", "category", "amountKobo", "expenseDateIso", "createdAt", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Staff leave or absence request and approval record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "startDateIso": { "type": "string" },
+        "endDateIso": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "staffId", "staffName", "startDateIso", "endDateIso", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "WebsiteVisitor": {
+      "title": "WebsiteVisitor",
+      "description": "Tracked storefront visitor session, browsing activity, cart value, and linked Website Chat thread.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "visitorName": { "type": "string" },
+        "sessionCode": { "type": "string" },
+        "phone": { "type": "string" },
+        "currentPage": { "type": "string" },
+        "referrerSource": { "type": "string" },
+        "deviceType": { "type": "string" },
+        "locationLabel": { "type": "string" },
+        "pageViews": { "type": "integer" },
+        "sessionMinutes": { "type": "integer" },
+        "cartItemsCount": { "type": "integer" },
+        "cartValueKobo": { "type": "integer" },
+        "status": { "type": "string", "enum": ["BROWSING", "CHATTING", "IDLE", "HANDED_OVER", "CONVERTED"] },
+        "conversationId": { "type": "string" },
+        "assignedStaffName": { "type": "string" },
+        "lastSeenIso": { "type": "string" },
+        "notes": { "type": "string" },
+        "bounced": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "visitorName", "sessionCode", "currentPage", "pageViews", "sessionMinutes", "cartItemsCount", "cartValueKobo", "status", "createdAt", "updatedAt"]
+    },
+    "DevicePushToken": {
+      "title": "DevicePushToken",
+      "description": "FCM push notification registration token and alert subscription preferences per signed-in business device.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "userId": { "type": "string" },
+        "token": { "type": "string" },
+        "platform": { "type": "string", "enum": ["ANDROID"] },
+        "deviceLabel": { "type": "string" },
+        "whatsappOrdersEnabled": { "type": "boolean" },
+        "paymentAlertsEnabled": { "type": "boolean" },
+        "notificationsPermitted": { "type": "boolean" },
+        "appVersion": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "userId", "token", "platform", "whatsappOrdersEnabled", "paymentAlertsEnabled", "notificationsPermitted", "createdAt", "updatedAt"]
+    },
+    "BroadcastCampaign": {
+      "title": "BroadcastCampaign",
+      "description": "Automated WhatsApp promotional broadcast campaign targeting tagged customer segments with discounts, promo codes, and delivery tracking.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "campaignName": { "type": "string" },
+        "targetTag": { "type": "string" },
+        "discountLabel": { "type": "string" },
+        "promoCode": { "type": "string" },
+        "expiryDateIso": { "type": "string" },
+        "featuredProductName": { "type": "string" },
+        "messageTemplate": { "type": "string" },
+        "tone": { "type": "string", "enum": ["FRIENDLY", "PROFESSIONAL", "SHORT"] },
+        "scheduleMode": { "type": "string", "enum": ["MANUAL_QUEUE", "SCHEDULED_ONCE", "WEEKLY_AUTO", "MONTHLY_AUTO"] },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "READY", "IN_PROGRESS", "COMPLETED", "PAUSED"] },
+        "scheduledAtMillis": { "type": "integer" },
+        "targetCount": { "type": "integer" },
+        "sentCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "dispatchedCustomerIds": { "type": "array" },
+        "optedOutCustomerIds": { "type": "array" },
+        "lastDispatchedAtMillis": { "type": "integer" },
+        "autoLogToInbox": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "campaignName", "targetTag", "discountLabel", "messageTemplate", "tone", "scheduleMode", "status", "targetCount", "sentCount", "skippedCount", "dispatchedCustomerIds", "optedOutCustomerIds", "autoLogToInbox", "createdAt", "updatedAt"]
+    },
+    "PublicTracking": {
+      "title": "PublicTracking",
+      "description": "Sanitized customer order tracking snapshot readable only by exact tracking document ID (no phone/address/PII).",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "businessName": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerFirstName": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "currency": { "type": "string" },
+        "totalKobo": { "type": "integer" },
+        "outstandingKobo": { "type": "integer" },
+        "orderStatus": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "deliveryState": { "type": "string" },
+        "deliveryStatus": { "type": "string" },
+        "riderName": { "type": "string" },
+        "etaMinutes": { "type": "integer" },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "checkoutUrl": { "type": "string" },
+        "whatsappSupportUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "businessName", "orderNumber", "customerFirstName", "currency", "totalKobo", "outstandingKobo", "orderStatus", "paymentStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Per-user profile and AI credit state."
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Business workspace profile, branding, and settings."
+    },
+    "/businesses/{businessId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff accounts, roles, and availability."
+    },
+    "/businesses/{businessId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer profiles and reconciled totals."
+    },
+    "/businesses/{businessId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Unified inbox conversations."
+    },
+    "/businesses/{businessId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversation messages and internal notes."
+    },
+    "/businesses/{businessId}/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Sales leads and pipeline stages."
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Stock inventory items."
+    },
+    "/businesses/{businessId}/stock_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Stock movement audit ledger."
+    },
+    "/businesses/{businessId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/businesses/{businessId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Order payment and refund transactions."
+    },
+    "/businesses/{businessId}/riders/{riderId}": {
+      "schema": { "$ref": "#/entities/Rider" },
+      "description": "Delivery rider profiles and balances."
+    },
+    "/businesses/{businessId}/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/DeliveryRecord" },
+      "description": "Pay on Delivery dispatch and remittance records."
+    },
+    "/businesses/{businessId}/followups/{followupId}": {
+      "schema": { "$ref": "#/entities/FollowUp" },
+      "description": "Follow-up reminders."
+    },
+    "/businesses/{businessId}/quick_replies/{replyId}": {
+      "schema": { "$ref": "#/entities/QuickReply" },
+      "description": "Saved quick reply templates."
+    },
+    "/businesses/{businessId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Service bookings and appointments."
+    },
+    "/businesses/{businessId}/carts/{cartId}": {
+      "schema": { "$ref": "#/entities/CartRecovery" },
+      "description": "Abandoned cart recovery queue."
+    },
+    "/businesses/{businessId}/ai_usage/{usageId}": {
+      "schema": { "$ref": "#/entities/AiUsageLog" },
+      "description": "AI credit usage audit log."
+    },
+    "/businesses/{businessId}/auto_reply_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AutoReplyRule" },
+      "description": "AI-powered WhatsApp auto-reply rules."
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/BusinessExpense" },
+      "description": "Operating expenses tracked for net profit calculations."
+    },
+    "/businesses/{businessId}/leave_requests/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Staff leave requests and approval tracking."
+    },
+    "/businesses/{businessId}/website_visitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/WebsiteVisitor" },
+      "description": "Tracked storefront visitor sessions and live Website Chat associations."
+    },
+    "/businesses/{businessId}/device_tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/DevicePushToken" },
+      "description": "Registered FCM mobile push tokens for WhatsApp order updates and payment alerts."
+    },
+    "/businesses/{businessId}/broadcast_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/BroadcastCampaign" },
+      "description": "WhatsApp promotional broadcast campaigns for tagged customer groups."
+    },
+    "/public_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/PublicTracking" },
+      "description": "Token-keyed non-PII public order tracking snapshot for Firebase Hosting customer portal."
+    }
+  }
+}

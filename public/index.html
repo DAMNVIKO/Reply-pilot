@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReplyPilot · Live Order Tracking &amp; Receipt</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f7faf8;
+      --text: #10211b;
+      --muted: #5a6d66;
+      --brand: #176b4d;
+      --brand-dark: #102920;
+      --brand-soft: #e6f4ee;
+      --border: #dce5e0;
+      --success: #0f766e;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 48px;
+    }
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 8px 28px rgba(16, 33, 27, 0.06);
+      margin-bottom: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand);
+      white-space: nowrap;
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pill.warn { background: #fef3c7; color: var(--warn); }
+    .pill.badge-changed {
+      animation: badgeStatusPulse 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    h1 { font-size: 21px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    h2 { font-size: 15px; margin: 0 0 6px; }
+    p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 18px 0 14px;
+    }
+    .step {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.35s ease;
+    }
+    .step-track {
+      position: relative;
+      width: 100%;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-bar {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      transition: background-color 0.35s ease;
+    }
+    .step-bar-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--step-index, 0) * 55ms),
+        background-color 0.35s ease;
+    }
+    .step-node {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 2px solid var(--surface);
+      transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.4s ease;
+    }
+    .step-pulse {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .step.active .step-pulse {
+      animation: stepHaloPulse 1.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .step-change-burst {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--brand);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .step.just-changed .step-change-burst {
+      animation: stepStatusChangeBurst 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .step.just-changed .step-dot {
+      animation: stepStatusChangePop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step.cancelled.just-changed .step-change-burst {
+      border-color: #dc2626;
+    }
+    .step-label {
+      transition: color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step.done .step-bar-fill,
+    .step.active .step-bar-fill {
+      transform: scaleX(1);
+    }
+    .step.active .step-bar-fill {
+      animation: stepBarPulse 1.9s ease-in-out infinite;
+    }
+    .step.done .step-dot,
+    .step.active .step-dot {
+      background: var(--brand);
+    }
+    .step.active .step-dot {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 4px rgba(23, 107, 77, 0.16);
+      animation: stepDotBreathe 1.9s ease-in-out infinite;
+    }
+    .step.active.just-changed .step-dot {
+      animation:
+        stepStatusChangePop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1),
+        stepDotBreathe 1.9s ease-in-out 0.56s infinite;
+    }
+    .step.done,
+    .step.active {
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .step.active .step-label {
+      transform: translateY(-1px);
+    }
+    .step.cancelled .step-bar-fill {
+      transform: scaleX(1);
+      background: #dc2626;
+    }
+    .step.cancelled .step-dot {
+      background: #dc2626;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+    }
+    .step.cancelled {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    @keyframes stepHaloPulse {
+      0% { transform: scale(1); opacity: 0.44; }
+      75% { transform: scale(2.25); opacity: 0; }
+      100% { transform: scale(2.25); opacity: 0; }
+    }
+    @keyframes stepStatusChangeBurst {
+      0% { transform: scale(0.8); opacity: 0.78; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    @keyframes stepStatusChangePop {
+      0% { transform: scale(0.85); }
+      45% { transform: scale(1.42); }
+      100% { transform: scale(1.15); }
+    }
+    @keyframes stepDotBreathe {
+      0%, 100% { transform: scale(1.18); }
+      50% { transform: scale(1.34); }
+    }
+    @keyframes stepBarPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    @keyframes badgeStatusPulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 107, 77, 0.32); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(23, 107, 77, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(23, 107, 77, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pill,
+      .step,
+      .step-bar,
+      .step-bar-fill,
+      .step-dot,
+      .step-label {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+      .step-pulse,
+      .step-change-burst,
+      .pill.badge-changed,
+      .step.active .step-dot,
+      .step.active .step-bar-fill,
+      .step.just-changed .step-dot {
+        animation: none !important;
+      }
+      .step-pulse,
+      .step-change-burst { display: none; }
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f0;
+      font-size: 14px;
+      gap: 12px;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: var(--muted); }
+    .value { font-weight: 600; text-align: right; }
+    .items-box {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .items-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      gap: 8px;
+    }
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .btn.secondary {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: transparent;
+    }
+    .btn.whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+    .btn.call {
+      background: #0b1914;
+      color: #ffffff;
+      border-color: #0b1914;
+    }
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #qrCanvas {
+      width: 196px;
+      height: 196px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .qr-url {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .qr-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .hidden { display: none !important; }
+    .lookup {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    input {
+      flex: 1;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+    }
+    .status-note {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    @media (max-width: 480px) {
+      .receipt-actions { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; border-color: #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 id="storeName">ReplyPilot Order Portal</h1>
+          <p id="subtitle">Live delivery status, digital sales receipt &amp; WhatsApp support</p>
+        </div>
+        <span class="pill" id="statusBadge">Loading…</span>
+      </div>
+
+      <div id="lookupBox" class="hidden no-print">
+        <p>Enter your tracking link parameters or paste your public order tracking ID:</p>
+        <div class="lookup">
+          <input id="manualTokenInput" placeholder="bizId_trackingToken" aria-label="Public tracking ID" />
+          <button type="button" class="btn primary" onclick="lookupManual()">Track</button>
+        </div>
+      </div>
+
+      <div id="orderDetails" class="hidden">
+        <div class="steps" id="stepTimeline"></div>
+
+        <div class="row"><span class="label">Order Number</span><span class="value" id="orderNumber">-</span></div>
+        <div class="row"><span class="label">Date</span><span class="value" id="orderDate">-</span></div>
+        <div class="row"><span class="label">Customer</span><span class="value" id="customerFirstName">-</span></div>
+        <div class="row"><span class="label">Payment Status</span><span class="value" id="paymentStatus">-</span></div>
+        <div class="row"><span class="label">Payment Method</span><span class="value" id="paymentMethod">-</span></div>
+        <div class="row"><span class="label">Total / Paid / Balance</span><span class="value" id="amounts">-</span></div>
+        <div class="row"><span class="label">Delivery Zone</span><span class="value" id="deliveryZone">-</span></div>
+        <div class="row"><span class="label">Dispatch Rider &amp; ETA</span><span class="value" id="riderEta">-</span></div>
+
+        <div class="items-box">
+          <div class="items-title">Sales Receipt Items</div>
+          <div id="lineItemsContainer"></div>
+        </div>
+
+        <div class="receipt-actions no-print">
+          <button type="button" id="downloadReceiptBtn" class="btn primary" onclick="downloadSalesReceiptPdf()">
+            Download PDF Sales Receipt
+          </button>
+          <button type="button" id="printReceiptBtn" class="btn secondary" onclick="window.print()">
+            Print
+          </button>
+        </div>
+        <p id="pdfNotice" class="status-note hidden no-print"></p>
+
+        <div class="actions no-print">
+          <a id="callRiderBtn" class="btn call hidden" href="#">Call Dispatch Rider</a>
+          <a id="payBtn" class="btn primary hidden" href="#" target="_blank" rel="noopener noreferrer">Pay Outstanding Balance Online</a>
+          <a id="mapsBtn" class="btn hidden" href="#" target="_blank" rel="noopener noreferrer">View Drop-Off Pin on Google Maps</a>
+          <a id="waBtn" class="btn whatsapp hidden" href="#" target="_blank" rel="noopener noreferrer">Message Store on WhatsApp</a>
+        </div>
+      </div>
+
+      <div id="errorBox" class="hidden">
+        <p id="errorText" style="color:#b91c1c;margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <div id="qrCard" class="card qr-card hidden">
+      <div>
+        <h2>Scan QR Code for Live Receipt &amp; Tracking</h2>
+        <p>Scan with any phone camera to reopen this verified order page and download its PDF sales receipt.</p>
+      </div>
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="224" height="224" aria-label="Order tracking QR code"></canvas>
+      </div>
+      <div id="qrUrlText" class="qr-url"></div>
+      <div class="qr-btn-row no-print">
+        <button type="button" id="downloadQrBtn" class="btn secondary" onclick="downloadQrPng()">Download QR PNG</button>
+        <button type="button" id="copyLinkBtn" class="btn" onclick="copyTrackingLink()">Copy Tracking Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/receipt-qr.js"></script>
+  <script>
+    const PROJECT_ID = "gen-lang-client-0964631349";
+    const DATABASE_ID = "ai-studio-android-replypil-c11145a4-a5f3-461e-b984-36060f7a4164";
+    const STEPS = ["PENDING", "CONFIRMED", "PROCESSING", "DISPATCHED", "COMPLETED"];
+    let currentReceipt = null;
+    let currentQrMatrix = null;
+    let lastRenderedOrderStatus = null;
+    let activeTrackingDocId = "";
+    let activeExplicitTrackingUrl = null;
+    let livePollTimer = null;
+
+    function formatMoney(kobo, symbol = "₦") {
+      const val = Math.round((kobo || 0) / 100);
+      return symbol + val.toLocaleString("en-NG");
+    }
+
+    function ensureStepElements(el) {
+      if (el.children.length === STEPS.length) return;
+      while (el.firstChild) el.removeChild(el.firstChild);
+      STEPS.forEach((st, idx) => {
+        const stepDiv = document.createElement("div");
+        stepDiv.className = "step";
+        stepDiv.style.setProperty("--step-index", String(idx));
+
+        const trackDiv = document.createElement("div");
+        trackDiv.className = "step-track";
+
+        const barDiv = document.createElement("div");
+        barDiv.className = "step-bar";
+        const barFillDiv = document.createElement("div");
+        barFillDiv.className = "step-bar-fill";
+        barDiv.appendChild(barFillDiv);
+        trackDiv.appendChild(barDiv);
+
+        const nodeDiv = document.createElement("div");
+        nodeDiv.className = "step-node";
+
+        const changeBurst = document.createElement("span");
+        changeBurst.className = "step-change-burst";
+        nodeDiv.appendChild(changeBurst);
+
+        const pulseRing = document.createElement("span");
+        pulseRing.className = "step-pulse";
+        nodeDiv.appendChild(pulseRing);
+
+        const dotSpan = document.createElement("span");
+        dotSpan.className = "step-dot";
+        nodeDiv.appendChild(dotSpan);
+
+        trackDiv.appendChild(nodeDiv);
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "step-label";
+        labelSpan.textContent = st.charAt(0) + st.slice(1).toLowerCase();
+
+        stepDiv.appendChild(trackDiv);
+        stepDiv.appendChild(labelSpan);
+        el.appendChild(stepDiv);
+      });
+    }
+
+    function triggerBadgeChangePulse(badgeEl) {
+      badgeEl.classList.remove("badge-changed");
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add("badge-changed");
+    }
+
+    function renderSteps(currentStatus) {
+      const el = document.getElementById("stepTimeline");
+      const firstBuild = el.children.length !== STEPS.length;
+      ensureStepElements(el);
+
+      const normalized = (currentStatus || "PENDING").toUpperCase();
+      const isCancelled = normalized === "CANCELLED";
+      const isCompleted = normalized === "COMPLETED";
+      const activeIdx = isCancelled ? -1 : Math.max(0, STEPS.indexOf(normalized));
+      const statusChanged = lastRenderedOrderStatus !== null && lastRenderedOrderStatus !== normalized;
+      const prevIdx = lastRenderedOrderStatus && lastRenderedOrderStatus !== "CANCELLED"
+        ? Math.max(0, STEPS.indexOf(lastRenderedOrderStatus))
+        : -1;
+
+      const applyClasses = () => {
+        STEPS.forEach((st, idx) => {
+          const stepDiv = el.children[idx];
+          const labelSpan = stepDiv.querySelector(".step-label");
+          const isCurrentActive = !isCancelled && !isCompleted && idx === activeIdx;
+          const isDone = !isCancelled && (idx < activeIdx || (isCompleted && idx <= activeIdx));
+
+          stepDiv.classList.remove("active", "done", "cancelled", "just-changed");
+          stepDiv.removeAttribute("aria-current");
+
+          if (isCancelled && idx === 0) {
+            stepDiv.classList.add("cancelled");
+            labelSpan.textContent = "Cancelled";
+          } else {
+            labelSpan.textContent = st.charAt(0) + st.slice(1).toLowerCase();
+            if (isCurrentActive) {
+              stepDiv.classList.add("active");
+              stepDiv.setAttribute("aria-current", "step");
+            } else if (isDone) {
+              stepDiv.classList.add("done");
+            }
+          }
+
+          const shouldBurst = statusChanged && (
+            (isCancelled && idx === 0) ||
+            isCurrentActive ||
+            (isCompleted && idx === activeIdx) ||
+            (!isCancelled && idx > prevIdx && idx <= activeIdx)
+          );
+          if (shouldBurst) {
+            void stepDiv.offsetWidth;
+            stepDiv.classList.add("just-changed");
+          }
+        });
+      };
+
+      if (firstBuild) {
+        // Let initial baseline paint first so bars smoothly sweep from 0 to activeIdx on reveal
+        requestAnimationFrame(() => requestAnimationFrame(applyClasses));
+      } else {
+        applyClasses();
+      }
+
+      lastRenderedOrderStatus = normalized;
+    }
+
+    function renderLineItems(receipt) {
+      const container = document.getElementById("lineItemsContainer");
+      while (container.firstChild) container.removeChild(container.firstChild);
+      receipt.lineItems.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "item-line";
+        const left = document.createElement("span");
+        left.textContent = `${item.qty}x ${item.name}`;
+        const right = document.createElement("strong");
+        right.textContent = item.totalKobo > 0 ? formatMoney(item.totalKobo, receipt.currency) : "Included";
+        row.appendChild(left);
+        row.appendChild(right);
+        container.appendChild(row);
+      });
+    }
+
+    function renderQrCanvas(matrix) {
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const quiet = 4;
+      const totalModules = matrix.size + quiet * 2;
+      const px = Math.max(4, Math.floor(240 / totalModules));
+      const dim = totalModules * px;
+      canvas.width = dim;
+      canvas.height = dim;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, dim, dim);
+      ctx.fillStyle = "#0b1914";
+      for (let r = 0; r < matrix.size; r++) {
+        for (let c = 0; c < matrix.size; c++) {
+          if (matrix.isDark(r, c)) {
+            ctx.fillRect((c + quiet) * px, (r + quiet) * px, px, px);
+          }
+        }
+      }
+    }
+
+    function applySafeHref(anchorEl, candidateUrl, show) {
+      const safe = window.ReplyPilotPortal.safeHttpUrl(candidateUrl);
+      if (safe && show) {
+        anchorEl.href = safe;
+        anchorEl.classList.remove("hidden");
+      } else {
+        anchorEl.removeAttribute("href");
+        anchorEl.classList.add("hidden");
+      }
+    }
+
+    function applySafeTelHref(anchorEl, candidateTel, show) {
+      const safe = window.ReplyPilotPortal.safeTelUrl(candidateTel);
+      if (safe && show) {
+        anchorEl.href = safe;
+        anchorEl.classList.remove("hidden");
+      } else {
+        anchorEl.removeAttribute("href");
+        anchorEl.classList.add("hidden");
+      }
+    }
+
+    function startLivePolling() {
+      if (livePollTimer) return;
+      livePollTimer = setInterval(() => {
+        if (document.visibilityState === "visible" && activeTrackingDocId) {
+          loadTracking(activeTrackingDocId, activeExplicitTrackingUrl, { silent: true });
+        }
+      }, 15000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && activeTrackingDocId) {
+          loadTracking(activeTrackingDocId, activeExplicitTrackingUrl, { silent: true });
+        }
+      });
+    }
+
+    async function loadTracking(docId, explicitTrackingUrl, options = {}) {
+      const silent = Boolean(options && options.silent);
+      const statusBadge = document.getElementById("statusBadge");
+      const details = document.getElementById("orderDetails");
+      const qrCard = document.getElementById("qrCard");
+      const errorBox = document.getElementById("errorBox");
+      if (!silent) {
+        errorBox.classList.add("hidden");
+        statusBadge.textContent = "Checking…";
+      }
+
+      const cleanId = (docId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!cleanId) {
+        if (!silent) {
+          statusBadge.textContent = "Ready";
+          document.getElementById("lookupBox").classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (activeTrackingDocId !== cleanId) {
+        lastRenderedOrderStatus = null;
+      }
+      activeTrackingDocId = cleanId;
+      activeExplicitTrackingUrl = explicitTrackingUrl || null;
+
+      const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DATABASE_ID}/documents/public_tracking/${encodeURIComponent(cleanId)}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error("Tracking link not found or order has not synced to cloud yet.");
+        }
+        const doc = await res.json();
+        const receipt = window.ReplyPilotPortal.parseReceiptData(doc.fields || {}, cleanId, explicitTrackingUrl);
+        const prevStatus = currentReceipt ? currentReceipt.orderStatus : null;
+        currentReceipt = receipt;
+        currentQrMatrix = window.ReplyPilotPortal.encodeQrMatrix(receipt.trackingUrl);
+
+        document.getElementById("storeName").textContent = receipt.businessName;
+        document.getElementById("subtitle").textContent = `Order ${receipt.orderNumber} live status & sales receipt`;
+        statusBadge.textContent = receipt.orderStatus;
+        statusBadge.className = "pill" + (receipt.outstandingKobo > 0 ? " warn" : "");
+        if (prevStatus && prevStatus !== receipt.orderStatus) {
+          triggerBadgeChangePulse(statusBadge);
+        }
+
+        renderSteps(receipt.orderStatus);
+        document.getElementById("orderNumber").textContent = receipt.orderNumber;
+        document.getElementById("orderDate").textContent = receipt.orderDateLabel;
+        document.getElementById("customerFirstName").textContent = receipt.customerFirstName;
+        document.getElementById("paymentStatus").textContent = receipt.paymentStatus;
+        document.getElementById("paymentMethod").textContent = receipt.paymentMethod;
+        document.getElementById("amounts").textContent =
+          `${formatMoney(receipt.totalKobo, receipt.currency)} · Paid ${formatMoney(receipt.amountPaidKobo, receipt.currency)} · Bal ${formatMoney(receipt.outstandingKobo, receipt.currency)}`;
+        document.getElementById("deliveryZone").textContent = receipt.deliveryState;
+        document.getElementById("riderEta").textContent =
+          (receipt.riderName ? `${receipt.riderName} · ` : "") +
+          (receipt.etaMinutes > 0 ? `ETA ${receipt.etaMinutes} min` : receipt.deliveryStatus.replace(/_/g, " "));
+
+        renderLineItems(receipt);
+
+        const dlBtn = document.getElementById("downloadReceiptBtn");
+        dlBtn.textContent = receipt.outstandingKobo <= 0 ? "Download PDF Sales Receipt" : "Download PDF Sales Invoice";
+
+        const callRiderBtn = document.getElementById("callRiderBtn");
+        if (receipt.activeDispatch && receipt.riderTelUrl) {
+          callRiderBtn.textContent = `Call Dispatch Rider · ${receipt.riderName}`;
+          applySafeTelHref(callRiderBtn, receipt.riderTelUrl, true);
+        } else {
+          applySafeTelHref(callRiderBtn, null, false);
+        }
+
+        const payBtn = document.getElementById("payBtn");
+        if (receipt.checkoutUrl && receipt.outstandingKobo > 0) {
+          payBtn.textContent = `Pay ${formatMoney(receipt.outstandingKobo, receipt.currency)} Online`;
+          applySafeHref(payBtn, receipt.checkoutUrl, true);
+        } else {
+          applySafeHref(payBtn, null, false);
+        }
+
+        const mapsBtn = document.getElementById("mapsBtn");
+        if (receipt.deliveryLat !== null && receipt.deliveryLng !== null) {
+          applySafeHref(mapsBtn, `https://maps.google.com/?q=${receipt.deliveryLat},${receipt.deliveryLng}`, true);
+        } else {
+          applySafeHref(mapsBtn, null, false);
+        }
+
+        const waBtn = document.getElementById("waBtn");
+        applySafeHref(waBtn, receipt.whatsappSupportUrl, Boolean(receipt.whatsappSupportUrl));
+
+        renderQrCanvas(currentQrMatrix);
+        document.getElementById("qrUrlText").textContent = receipt.trackingUrl;
+
+        details.classList.remove("hidden");
+        qrCard.classList.remove("hidden");
+        startLivePolling();
+      } catch (err) {
+        if (!silent) {
+          statusBadge.textContent = "Unavailable";
+          statusBadge.className = "pill warn";
+          document.getElementById("lookupBox").classList.remove("hidden");
+          document.getElementById("errorText").textContent = err.message || "Unable to fetch tracking details.";
+          errorBox.classList.remove("hidden");
+        }
+      }
+    }
+
+    function downloadSalesReceiptPdf() {
+      if (!currentReceipt) return;
+      const bytes = window.ReplyPilotPortal.buildSalesReceiptPdfBytes(currentReceipt, currentQrMatrix);
+      const fileName = window.ReplyPilotPortal.buildReceiptFileName(currentReceipt);
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+
+      const notice = document.getElementById("pdfNotice");
+      notice.textContent = `Downloaded ${fileName}`;
+      notice.classList.remove("hidden");
+    }
+
+    function downloadQrPng() {
+      if (!currentReceipt) return;
+      const canvas = document.getElementById("qrCanvas");
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `QR_${String(currentReceipt.orderNumber || "Order").replace(/[^a-zA-Z0-9_-]+/g, "_")}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function copyTrackingLink() {
+      if (!currentReceipt) return;
+      const link = currentReceipt.trackingUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link);
+      }
+      const btn = document.getElementById("copyLinkBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Tracking Link"; }, 1800);
+    }
+
+    function lookupManual() {
+      const val = document.getElementById("manualTokenInput").value.trim();
+      if (val) loadTracking(val, null);
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      let biz = params.get("biz") || "";
+      let token = params.get("token") || "";
+      const directId = params.get("id") || "";
+      if (!biz || !token) {
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts[0] === "track" && parts.length >= 3) {
+          biz = parts[1];
+          token = parts[2];
+        }
+      }
+      if (biz && token) {
+        const canonical = `${window.ReplyPilotPortal.HOSTING_BASE_URL}/track?biz=${encodeURIComponent(biz)}&token=${encodeURIComponent(token)}`;
+        loadTracking(`${biz}_${token}`, canonical);
+      } else if (directId) {
+        loadTracking(directId, null);
+      } else {
+        document.getElementById("statusBadge").textContent = "Enter Token";
+        document.getElementById("lookupBox").classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>

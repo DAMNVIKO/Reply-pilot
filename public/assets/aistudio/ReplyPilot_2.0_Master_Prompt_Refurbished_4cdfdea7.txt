@@ -1,0 +1,2262 @@
+# MASTER BUILD PROMPT — REPLYPILOT 2.0
+## Complete Zite-to-Google AI Studio Migration, Visual Recreation and Full-Stack Implementation
+
+# YOUR ROLE
+
+Act as an elite SaaS product architect, senior full-stack engineer, database architect, UI/UX designer, cybersecurity engineer and AI integration specialist.
+
+Your assignment is to rebuild my existing application, ReplyPilot, as a fully functional, scalable, multi-user SaaS web application using Google AI Studio.
+
+You are NOT designing a new product.
+
+You are migrating and improving an existing product while preserving its identity, original interface, business workflows and functionality.
+
+Work directly inside the available Google AI Studio project. Inspect the existing project before making changes. Understand its structure and preserve useful existing code and functionality.
+
+Do not respond with only a plan, explanation, wireframe, demonstration or sample code. Actually implement the application.
+
+---
+
+# 1. PROJECT IDENTITY AND OBJECTIVE
+
+**Application:** ReplyPilot
+
+**Existing application:** https://replypilot.zite.so/
+
+**Business example:** MTC AUTO SPARES
+
+**Product category:** AI-powered WhatsApp sales assistant and business management SaaS.
+
+ReplyPilot is designed primarily for small businesses, automobile spare-parts dealers, online vendors, social sellers and entrepreneurs in Nigeria.
+
+It helps business owners manage customer enquiries, conversations, AI-generated sales replies, customers, leads, orders, inventory, payments, deliveries, delivery riders and customer follow-ups from one central dashboard.
+
+The platform must support Nigerian businesses first.
+
+Regional requirements:
+
+- Nigerian Naira (₦).
+- Nigerian phone numbers, including +234.
+- Nigerian states and addresses.
+- Bank transfers.
+- Cash payments.
+- POS payments.
+- Pay on Delivery.
+- Nigerian delivery services and independent riders.
+- WhatsApp Business.
+
+The final application should be professional enough for real small-business owners to use daily.
+
+### Primary objectives
+
+1. Faithfully recreate the original ReplyPilot interface.
+2. Preserve the original visual identity and page layouts.
+3. Implement all specified business management features.
+4. Use a secure, persistent cloud database.
+5. Support multiple businesses and staff accounts.
+6. Integrate Gemini AI through secure server-side calls.
+7. Support official WhatsApp Business integration.
+8. Work across desktop, tablet and mobile.
+9. Make every button, form, filter, chart and navigation element functional.
+10. Be maintainable and ready for deployment once external credentials are configured.
+11. Implement automatic logo-based business branding.
+
+Never sacrifice visual accuracy for functionality or functionality for visual accuracy.
+
+---
+
+# 2. REFERENCE MATERIAL — SOURCE OF TRUTH
+
+Use the existing ReplyPilot application and supplied screenshots as the primary visual references.
+
+Reference:
+
+https://replypilot.zite.so/
+
+Screenshots include:
+
+- Dashboard.
+- Inbox.
+- AI Drafter.
+- Customers.
+- Leads.
+
+If the reference website cannot be accessed, do not pretend to have inspected it. Use the screenshots and this specification.
+
+Recreate the actual interface rather than using a generic CRM or admin dashboard template.
+
+Study:
+
+- Sidebar proportions and positioning.
+- Navigation arrangement.
+- Main content width.
+- Page headings.
+- Component positioning.
+- Card dimensions and arrangements.
+- Typography and font weights.
+- Colours.
+- Backgrounds.
+- Borders and shadows.
+- Charts.
+- Forms.
+- Buttons.
+- Spacing and alignment.
+- Empty states.
+- Overall page composition.
+
+Do not unnecessarily simplify, rearrange or remove existing page sections.
+
+Never use a screenshot as the actual application interface. Rebuild every page using functional React components.
+
+Use reusable components so individual pages can be refined without redesigning the entire application.
+
+---
+
+# 3. DESIGN SYSTEM — PRESERVE THE REPLYPILOT BRAND
+
+The application must retain its existing forest-green and warm-neutral SaaS identity.
+
+### Default brand colours
+
+| Element | Colour |
+|---|---|
+| Dark forest-green sidebar | #10251F |
+| Primary green | #176B4D |
+| Light green | #E8F3EE |
+| Main background | #FAF9F6 |
+| Card background | #FFFFFF |
+| Main text | #14231F |
+| Muted text | #738079 |
+| Borders | #E8E4DD |
+
+Use warning orange for outstanding payments and warnings.
+
+Use red for overdue payments, errors and out-of-stock alerts.
+
+Use appropriate success colours for completed operations.
+
+### Typography
+
+Use a clean modern sans-serif font such as Inter.
+
+Maintain:
+
+- Clear heading hierarchy.
+- Consistent font weights.
+- Readable labels.
+- Comfortable line spacing.
+- Appropriate contrast.
+
+### Component styling
+
+Use:
+
+- Rounded cards.
+- Subtle shadows.
+- Thin borders.
+- Consistent spacing.
+- Professional input fields.
+- Clean charts.
+- Consistent Lucide icons.
+- Restrained transitions.
+- Clear hover and focus states.
+
+Avoid:
+
+- Excessive gradients.
+- Unnecessary animations.
+- Random colours.
+- Oversized decorative elements.
+- Inconsistent corner radii.
+- Generic dashboard templates.
+- Unrelated branding.
+
+## 3.1 Sidebar
+
+Create the persistent dark forest-green sidebar containing:
+
+- ReplyPilot logo.
+- Business name and logo.
+- Business-switching control.
+- Navigation icons and labels.
+- Active-page indicator.
+- Account information.
+- Cloud-sync status.
+- Collapse/expand control.
+- Sign-out option.
+
+Desktop: persistent sidebar matching the reference.
+
+Mobile: compact navigation drawer or bottom navigation providing access to every page.
+
+## 3.2 DYNAMIC BRAND THEME — AUTOMATIC LOGO-BASED PERSONALISATION
+
+This is a mandatory feature.
+
+Whenever a business owner uploads or changes their business logo during onboarding or in Settings, ReplyPilot must automatically analyse the logo's colours and generate a complementary application theme.
+
+The logo should influence the appearance of the business workspace without destroying ReplyPilot's original design identity.
+
+### A. Automatic logo colour detection
+
+When a logo is uploaded:
+
+1. Process the image using a suitable image-processing library.
+2. Identify its dominant colours.
+3. Extract the primary brand colour.
+4. Extract suitable secondary and accent colours.
+5. Identify appropriate background and foreground colours.
+6. Generate a complementary colour palette.
+7. Check colour contrast and accessibility.
+8. Save the generated palette to the correct business profile.
+
+Do not simply select random colours.
+
+### B. Automatic theme application
+
+Use the generated colours in appropriate interface elements:
+
+- Sidebar accents.
+- Active navigation indicators.
+- Primary buttons.
+- Secondary buttons.
+- Dashboard highlights.
+- Statistic cards and icons.
+- Charts and graphs.
+- Links.
+- Interactive elements.
+- Selected navigation states.
+- Appropriate badges and interface highlights.
+
+The generated theme should make the application feel like it belongs to the business whose logo was uploaded.
+
+### C. Preserve ReplyPilot's identity
+
+IMPORTANT:
+
+- Do not completely redesign the application based on the uploaded logo.
+- Preserve the original ReplyPilot layouts.
+- Preserve component positioning and spacing.
+- Preserve typography.
+- Preserve the clean warm-neutral SaaS appearance.
+- Use logo colours primarily for branding and interface accents.
+- Do not let unsuitable logo colours replace warning, error, success or financial-status colours.
+- Automatically adjust text and foreground colours for sufficient contrast.
+- Keep the application professional and visually consistent.
+
+For example, if a business uploads a blue-and-white logo, the workspace should adopt complementary blue accents while retaining ReplyPilot's existing layout and structure.
+
+If a business uploads a red-and-black logo, use suitable red and neutral accents without making the entire interface excessively red.
+
+### D. Theme customisation
+
+In Settings → Appearance, provide three theme modes:
+
+1. Default ReplyPilot theme.
+2. Automatic logo-based theme.
+3. Manual customisation.
+
+For manual customisation, allow owners to adjust:
+
+- Primary colour.
+- Secondary colour.
+- Accent colour.
+
+Provide a live theme preview.
+
+Allow the owner to approve or cancel the generated theme before applying it.
+
+When the business logo changes, offer to regenerate the palette.
+
+### E. Multi-business branding
+
+Each business must have its own:
+
+- Business logo.
+- Brand colour palette.
+- Theme preferences.
+- Custom accent colours.
+
+When switching businesses, automatically load that business's branding.
+
+Changing one business's logo or theme must never affect another business.
+
+### F. Technical requirements
+
+- Store generated palettes in Firestore.
+- Use CSS variables or design tokens.
+- Persist theme preferences across sessions and devices.
+- Support light and dark modes.
+- Ensure responsive components retain consistent branding.
+- Provide sensible fallback colours when logo analysis fails.
+- Ensure uploaded images are validated before processing.
+
+**Default behaviour: Upload logo → Analyse colours → Generate theme → Preview → Approve → Apply.**
+
+The original ReplyPilot forest-green theme must always remain available.
+
+## 3.3 Theme support
+
+Support:
+
+- Light mode.
+- Dark mode.
+- System default.
+
+Persist the preference.
+
+Ensure dark mode has appropriate backgrounds, cards, text, borders, charts and accessible controls.
+
+---
+
+# 4. APPLICATION NAVIGATION
+
+Create these navigation pages in this exact order:
+
+1. Dashboard
+2. Inbox
+3. AI Drafter
+4. Customers
+5. Leads
+6. Orders
+7. Stock
+8. Rider Ledger
+9. Follow-ups
+10. Pricing
+11. Settings
+
+Every navigation item must open its corresponding functional page.
+
+Keep the sidebar and application shell consistent across all pages.
+
+Public stock catalogues and order tracking pages must use separate public layouts and must never expose the private business dashboard.
+
+---
+
+# 5. AUTHENTICATION AND BUSINESS ONBOARDING
+
+Implement real authentication using Firebase Authentication where appropriate.
+
+Required functionality:
+
+- Sign up.
+- Sign in.
+- Passwordless email magic-link authentication.
+- Sign out.
+- Protected routes.
+- Session persistence.
+- Account recovery where supported.
+- Account-specific data.
+- Business onboarding.
+
+## 5.1 First-time onboarding
+
+Request:
+
+- Owner's full name.
+- Business name.
+- Business category.
+- Email address.
+- WhatsApp number.
+- Business address.
+- State.
+- Business logo.
+- Preferred currency.
+- Preferred AI reply tone.
+
+When a logo is uploaded, automatically activate the logo-based branding workflow described in Section 3.2.
+
+Show a generated theme preview before the owner completes onboarding.
+
+After successful onboarding, create the business profile and take the owner to the Dashboard.
+
+Existing users must not repeat onboarding unnecessarily.
+
+## 5.2 Multi-business support
+
+Allow a user to manage multiple businesses under one account.
+
+Each business must maintain separate:
+
+- Customers.
+- Conversations.
+- Messages.
+- Leads.
+- Orders.
+- Products.
+- Payments.
+- Rider records.
+- Follow-ups.
+- Quick replies.
+- AI credit usage.
+- Business settings.
+- Staff permissions.
+- Logo and branding preferences.
+
+Switching businesses must update the entire application context.
+
+Never mix information belonging to different businesses.
+
+## 5.3 Staff accounts and permissions
+
+Allow owners to invite employees.
+
+Roles:
+
+- Owner.
+- Administrator.
+- Sales representative.
+- Inventory manager.
+- Accountant.
+- Delivery manager.
+
+Enforce permissions on the backend.
+
+Owners retain full administrative control and can manage staff access and revoke permissions.
+
+---
+
+# 6. DASHBOARD — EXACT VISUAL RECREATION
+
+The uploaded Dashboard screenshot is the authoritative design reference.
+
+Reproduce its layout, section ordering, proportions, card positioning, typography, spacing, borders, shadows and chart styling.
+
+Do not redesign, simplify or rearrange it.
+
+### A. Welcome section
+
+Include:
+
+- Personalised greeting.
+- Business name.
+- Current date.
+- Add Conversation button.
+- Onboarding checklist for new businesses.
+
+### B. At a Glance
+
+Recreate four statistic cards:
+
+- New enquiries.
+- Active leads.
+- Orders in progress.
+- Follow-ups due.
+
+### C. Outstanding payments alert
+
+Display actual outstanding payment information and link to relevant records.
+
+### D. Sales and Performance
+
+Recreate the four performance cards from the reference.
+
+Include:
+
+- Today's revenue.
+- This week's collected revenue.
+- Total sales.
+- Average order value.
+
+Preserve the original arrangement where visible.
+
+### E. Seven-day revenue chart
+
+Display daily revenue using actual saved payment records.
+
+### F. Payment methods and top-selling items
+
+Display:
+
+- Bank transfers.
+- Cash.
+- POS.
+- Pay on Delivery.
+- Top-selling products.
+- Product sales totals.
+
+### G. Sales and collections graph
+
+Recreate the reference graph.
+
+Date filters:
+
+- Today.
+- This week.
+- This month.
+- Custom date range.
+
+Distinguish sales value from money actually collected.
+
+### H. Orders by Status
+
+Create a doughnut chart using real order statuses.
+
+### I. Lead Pipeline
+
+Visualise actual lead records.
+
+### J. Stock and Restock
+
+Display:
+
+- Low-stock products.
+- Out-of-stock products.
+- Restock warnings.
+- Inventory overview.
+
+### K. Reminder Centre
+
+Display:
+
+- Today's reminders.
+- Upcoming follow-ups.
+- Overdue follow-ups.
+
+Completion controls must update actual follow-up records.
+
+### L. Recent Activity
+
+Display:
+
+- New enquiries.
+- New customers.
+- Orders created.
+- Payments recorded.
+- Orders completed.
+- Stock adjustments.
+- Follow-ups completed.
+
+### M. Payments Summary
+
+Display actual payment information and outstanding balances.
+
+### Dashboard functionality
+
+All figures must be calculated from real application data.
+
+Charts must update when records change.
+
+Dashboard cards must navigate to relevant pages.
+
+Date filters must work.
+
+Never use randomly generated numbers or hardcoded production statistics.
+
+Provide useful empty states for businesses without records.
+
+---
+
+# 7. INBOX — UNIFIED CUSTOMER MESSAGING
+
+Recreate the uploaded Inbox screenshot as closely as possible.
+
+### Interface structure
+
+Include:
+
+- Page heading and subtitle.
+- Add Conversation button.
+- Large white conversation container.
+- Conversation list on the left.
+- Search field.
+- Channel filters.
+- Status filters.
+- Customer conversation rows.
+- Message detail panel on the right.
+
+### Conversation list
+
+Display:
+
+- Customer name.
+- Profile image or initials.
+- Latest message preview.
+- Channel icon.
+- Timestamp.
+- Unread indicator.
+- Conversation status.
+
+Search must work against actual customer names and message content.
+
+### Conversation detail panel
+
+Include:
+
+- Customer information.
+- Message history.
+- Message timestamps.
+- Incoming and outgoing messages.
+- Delivery status where available.
+- Message composer.
+- Attachment controls.
+- AI reply suggestions.
+- Quick reply insertion.
+- Customer profile access.
+- Internal notes.
+- Conversation status controls.
+
+### Conversation statuses
+
+- New.
+- Replied.
+- Awaiting Customer.
+- Closed.
+
+### Supported channel categories
+
+Architect the unified inbox for:
+
+- WhatsApp.
+- Instagram.
+- TikTok.
+
+Allow multiple social identities to be linked to one customer without unnecessary duplicate records.
+
+Use official APIs and supported authentication flows.
+
+Never display a connected status unless an integration has actually been authorised and verified.
+
+For unconfigured channels, show a connection-required state.
+
+### Inbox functionality
+
+Users must be able to:
+
+- Create conversations manually.
+- Search conversations.
+- Open conversations.
+- Add messages manually where appropriate.
+- Change conversation status.
+- Add internal notes.
+- Access customer profiles.
+- Insert saved snippets.
+- Generate AI replies.
+- Edit suggestions before sending.
+
+Do not pretend manually entered messages were delivered through an external platform.
+
+---
+
+# 8. WHATSAPP BUSINESS CLOUD API
+
+Implement a proper Meta WhatsApp Cloud API integration architecture.
+
+Include:
+
+- Connect WhatsApp Business button.
+- Meta authorisation/OAuth flow where supported.
+- WhatsApp Business Account ID.
+- Phone Number ID.
+- Eligible business number selection.
+- Webhook configuration.
+- Incoming message handling.
+- Outgoing message handling.
+- Delivery and read status webhooks.
+- Approved message templates where required.
+- Disconnect functionality.
+- Connection status.
+
+Use server-side functions for protected Meta API operations.
+
+Store access tokens and secrets securely.
+
+Never expose tokens in frontend code, browser storage or public database documents.
+
+Implement webhook verification and signature validation.
+
+Prevent duplicate webhook processing.
+
+When credentials are missing, display a professional setup screen.
+
+Never fake successful connections or message delivery.
+
+### WhatsApp automation
+
+Prepare authorised automation for:
+
+- Greeting messages.
+- Order confirmations.
+- Payment confirmations.
+- Delivery updates.
+- Follow-up messages.
+
+Only send messages when business configuration, permissions and Meta messaging requirements allow it.
+
+Give owners control over enabled automations.
+
+---
+
+# 9. AI DRAFTER — GEMINI SALES ASSISTANT
+
+Recreate the AI Drafter screenshot.
+
+Use two large side-by-side panels on desktop.
+
+### Left panel: Input
+
+Include:
+
+- Customer name (optional).
+- Conversation text area.
+- Use Example button.
+- Additional context field.
+- Channel selection.
+- Reply-tone selector.
+- Draft Reply button.
+
+### Right panel: Output
+
+Include:
+
+- Suggested reply.
+- Generated response.
+- Copy button.
+- Regenerate button.
+- Edit response.
+- Insert into Inbox button.
+- Save as Quick Reply option.
+
+### Reply tones
+
+**Friendly:** Warm, natural, conversational and persuasive.
+
+**Professional:** Polite, confident, businesslike and clear.
+
+**Short:** Brief, direct and helpful.
+
+Allow owners to customise their business voice in Settings.
+
+### Business-aware intelligence
+
+AI must understand each business and its actual products.
+
+For automobile spare-parts businesses, understand enquiries involving:
+
+- Toyota.
+- Honda.
+- Vehicle engines.
+- Headlights.
+- Bumpers.
+- Brake components.
+- Other automobile parts.
+
+For other businesses, use the actual business category, products, pricing and information.
+
+Use actual business records as context.
+
+### AI accuracy rules
+
+AI must never invent:
+
+- Product availability.
+- Product prices.
+- Discounts.
+- Delivery fees.
+- Payment confirmations.
+- Delivery promises.
+- Stock quantities.
+
+When information is unavailable, communicate that the business owner needs to confirm it.
+
+Generated responses must be editable before use.
+
+### Buying-intent analysis
+
+Classify enquiries into:
+
+- Ready to buy.
+- Interested.
+- Comparing prices.
+- Asking questions.
+- Not interested.
+
+Return a classification and short explanation.
+
+---
+
+# 10. AI PROVIDER AND CREDIT MANAGEMENT
+
+Use Gemini through secure server-side API calls.
+
+Implement a provider adapter to support an external AI gateway in the future.
+
+Never hardcode secret keys.
+
+Use environment variables or approved secret management.
+
+Separate ordinary business operations from AI functionality so the application continues working when AI is unavailable.
+
+### Monthly AI plans
+
+| Plan | Monthly AI credits |
+|---|---:|
+| Free | 20 |
+| Starter | 300 |
+| Pro | 1,500 |
+
+Include:
+
+- Credit usage tracking.
+- Remaining credits.
+- Monthly reset logic.
+- Usage history.
+- Account-specific limits.
+- Server-side validation.
+- Clear insufficient-credit messages.
+
+Default to one credit per standard AI generation.
+
+Prevent users exceeding available credits through concurrent requests.
+
+Credit deductions must be atomic and must not occur when generation fails.
+
+Display credit information in Pricing and Settings.
+
+### Billing status
+
+Billing is currently in beta.
+
+Do not implement fake payment processing.
+
+Allow plan changes without payment during beta.
+
+Never claim a payment or subscription has been processed when billing is not configured.
+
+---
+
+# 11. CUSTOMERS
+
+Recreate the Customers screenshot using the original card layout.
+
+Display:
+
+- Customer name.
+- Phone number.
+- Number of orders.
+- Total amount spent.
+- Outstanding balance.
+
+Include:
+
+- Customer search.
+- Sorting.
+- Filters.
+- CSV export.
+- Add customer.
+- Edit customer.
+- Customer profile access.
+
+### Customer profile
+
+**Personal information**
+
+- Full name.
+- Phone number.
+- Email.
+- WhatsApp contact.
+- Connected social accounts.
+- Address.
+- Customer tags.
+- Private notes.
+
+**Financial information**
+
+- Lifetime spend.
+- Total orders.
+- Total paid.
+- Outstanding balance.
+
+**Business history**
+
+- Conversations.
+- Orders.
+- Payment history.
+- Follow-up history.
+- Relevant lead history.
+
+Calculate balances from actual order and payment records.
+
+Do not use independently editable totals that can become inconsistent with underlying transactions.
+
+Make customer profiles accessible from Inbox, Leads and Orders.
+
+---
+
+# 12. LEADS
+
+Recreate the Leads screenshot using its original card arrangement and visual style.
+
+Each lead should contain:
+
+- Customer name.
+- Phone number.
+- Source channel.
+- Interest description.
+- Buying intent.
+- Estimated order value.
+- Lead stage.
+- Last contact date.
+- Next follow-up date.
+- Assigned staff member.
+
+### Lead stages
+
+- New.
+- Contacted.
+- Interested.
+- Negotiating.
+- Won.
+- Lost.
+
+### Functionality
+
+Allow authorised users to:
+
+- Add leads.
+- Edit leads.
+- Delete leads.
+- Search leads.
+- Filter by stage.
+- Change stages directly from cards.
+- Add tags.
+- Assign leads.
+- Export CSV.
+- Open customer profiles.
+
+Allow leads to be converted into customers or linked to existing customers without losing conversation history.
+
+Track stage changes.
+
+---
+
+# 13. ORDERS
+
+Build a complete order management system.
+
+Each order should contain:
+
+- Unique order number.
+- Customer.
+- Customer phone number.
+- Products.
+- Product quantities.
+- Unit prices.
+- Subtotal.
+- Discount.
+- Delivery fee.
+- Delivery expense.
+- Total.
+- Amount paid.
+- Outstanding balance.
+- Payment method.
+- Order date.
+- Delivery address.
+- Delivery status.
+- Internal notes.
+- Assigned staff member.
+
+### Order statuses
+
+- Pending.
+- Confirmed.
+- Processing.
+- Dispatched.
+- Completed.
+- Cancelled.
+
+### Payment statuses
+
+- Unpaid.
+- Partially paid.
+- Paid.
+- Refunded.
+
+### Functionality
+
+Allow users to:
+
+- Create orders.
+- Edit orders.
+- Delete orders.
+- View order details.
+- Search orders.
+- Filter by order status.
+- Filter by payment status.
+- Record payments.
+- View payment history.
+- Generate invoices.
+- Generate receipts.
+- Export orders.
+
+Support multiple products per order.
+
+Link orders to real customers and products.
+
+### Payment handling
+
+Record each payment as its own transaction.
+
+Support:
+
+- Bank transfer.
+- Cash.
+- POS.
+- Pay on Delivery.
+
+Calculate balances using actual payment records.
+
+Handle partial payments and refunds accurately.
+
+Store financial amounts as integer minor units where possible, such as kobo.
+
+### Automatic stock deduction — MANDATORY
+
+When an order is completed:
+
+1. Deduct ordered quantities.
+2. Create stock movement records.
+3. Record that deduction has occurred.
+4. Prevent duplicate deductions.
+
+When a completed order is reopened or cancelled, restore previously deducted quantities exactly once.
+
+When a completed order is deleted, restore deducted quantities.
+
+When products or quantities in a completed order are edited, apply only the required inventory difference.
+
+Use atomic backend transactions.
+
+Prevent duplicate deductions caused by repeated clicks, failed requests, retries or webhooks.
+
+---
+
+# 14. INVOICE AND RECEIPT GENERATOR
+
+Every order must support branded invoice and receipt generation.
+
+Include:
+
+- Business logo.
+- Business name.
+- Business contact information.
+- Customer name.
+- Order number.
+- Order date.
+- Product descriptions.
+- Product quantities.
+- Unit prices.
+- Subtotal.
+- Discount.
+- Delivery fee.
+- Total.
+- Amount paid.
+- Outstanding balance.
+- Payment status.
+
+Provide:
+
+- Invoice preview.
+- Receipt preview.
+- PDF download.
+- Print option.
+- Copy WhatsApp payment summary.
+- Share through WhatsApp where connected.
+
+Use a professional Nigerian small-business receipt design.
+
+Use the actual business logo and branding palette in the documents.
+
+Documents must contain actual business and order information.
+
+---
+
+# 15. STOCK MANAGEMENT
+
+Build a complete inventory system.
+
+Each product should contain:
+
+- Product name.
+- Product image.
+- SKU.
+- Description.
+- Category.
+- Selling price.
+- Cost price.
+- Available quantity.
+- Low-stock threshold.
+- Date added.
+
+### Stock functionality
+
+Allow authorised users to:
+
+- Add products.
+- Edit products.
+- Delete products.
+- Upload product images.
+- Search products.
+- Filter by category.
+- Adjust quantities.
+- View inventory value.
+- View low-stock items.
+- View out-of-stock items.
+- View stock movement history.
+- Export product records.
+
+Require a reason for manual stock adjustments.
+
+### Availability indicators
+
+- In stock.
+- Few left.
+- Out of stock.
+
+Use the configured threshold.
+
+### Public stock catalogue
+
+Allow businesses to create a public catalogue link.
+
+Display:
+
+- Business name.
+- Business logo.
+- Product names.
+- Product images.
+- Selling prices.
+- Availability status.
+
+**CRITICAL: NEVER EXPOSE EXACT STOCK QUANTITIES TO CUSTOMERS.**
+
+Customers see only:
+
+- In stock.
+- Few left.
+- Out of stock.
+
+Never expose inventory movements, costs, business notes or private information.
+
+### WhatsApp stock list
+
+Generate a formatted copy-paste stock list containing product names, prices and public availability statuses.
+
+---
+
+# 16. RIDER LEDGER — PAY ON DELIVERY
+
+Create a dedicated cash-management page for delivery riders.
+
+### Rider profiles
+
+Include:
+
+- Rider name.
+- Phone number.
+- Unique Rider ID.
+- Active/inactive status.
+- Notes.
+
+Allow owners to manage riders.
+
+### Delivery records
+
+Track:
+
+- Related order.
+- Customer.
+- Assigned rider.
+- Delivery date.
+- Expected cash collection.
+- Actual cash collected.
+- Remittance amount.
+- Outstanding rider balance.
+- Remittance date.
+- Remittance status.
+
+### Ledger statuses
+
+- Assigned.
+- Dispatched.
+- Delivered.
+- Cash collected.
+- Partially remitted.
+- Fully remitted.
+
+### Rider dashboard
+
+Display:
+
+- Total cash held.
+- Total cash collected.
+- Total cash remitted.
+- Outstanding rider balances.
+- Overdue remittances.
+- Rider performance summaries.
+
+Alert owners when collected cash has been held for more than 24 hours without remittance.
+
+Provide individual rider transaction histories, date filters and CSV exports.
+
+**Financial rule:** Money collected by a rider is not automatically money remitted to the business.
+
+Maintain separate figures for:
+
+1. Expected collection.
+2. Actual collection.
+3. Cash held by the rider.
+4. Cash remitted to the business.
+5. Outstanding rider balance.
+
+All figures must reconcile.
+
+---
+
+# 17. FOLLOW-UPS
+
+Build a complete reminder management system.
+
+Allow reminders for:
+
+- Interested leads.
+- Customers who have not completed purchases.
+- Customers with unpaid balances.
+- Delivery confirmations.
+- Customer callbacks.
+- Repeat purchases.
+
+Each follow-up should contain:
+
+- Customer.
+- Related lead or conversation.
+- Reminder title.
+- Description.
+- Due date.
+- Due time.
+- Priority.
+- Assigned staff member.
+- Status.
+
+### Follow-up statuses
+
+- Pending.
+- Completed.
+- Overdue.
+
+### Sections
+
+- Today's reminders.
+- Upcoming reminders.
+- Overdue reminders.
+- Completed reminders.
+
+Add:
+
+- Search.
+- Filters.
+- Create reminder.
+- Edit reminder.
+- Delete reminder.
+- One-click completion.
+
+Allow users to generate customer messages from reminders.
+
+Connect the Reminder Centre to the Dashboard.
+
+Support notification preferences.
+
+---
+
+# 18. QUICK REPLIES
+
+Create a saved response-template bank.
+
+Default templates:
+
+- Bank Details.
+- Delivery Rates.
+- Ordering Policy.
+
+Allow owners to:
+
+- Create snippets.
+- Edit snippets.
+- Delete snippets.
+- Search snippets.
+- Organise snippets by category.
+
+Save snippets to the correct business account.
+
+Allow insertion directly into:
+
+- Inbox message composers.
+- AI Drafter.
+- WhatsApp replies.
+
+Templates must persist across sessions and devices.
+
+---
+
+# 19. PRICING AND SUBSCRIPTIONS
+
+Create a professional Pricing page.
+
+### Free
+
+- 20 AI credits per month.
+- Basic customer management.
+- Basic orders.
+- Basic stock management.
+
+### Starter
+
+- 300 AI credits per month.
+- Advanced customer management.
+- Follow-ups.
+- Reports.
+- Additional business tools.
+
+### Pro
+
+- 1,500 AI credits per month.
+- Advanced analytics.
+- Full business management.
+- Advanced integrations.
+
+Show:
+
+- Current plan.
+- Available plans.
+- Monthly credit allocation.
+- Credits used.
+- Remaining credits.
+- Plan comparison.
+
+Billing is in beta.
+
+Allow free plan changes without payment processing.
+
+Do not implement fake checkout pages.
+
+---
+
+# 20. SETTINGS
+
+Build a comprehensive Settings page with clearly organised sections or tabs.
+
+### A. Business Profile
+
+- Business name.
+- Owner name.
+- Business category.
+- Logo upload.
+- Email.
+- Phone.
+- WhatsApp number.
+- Business address.
+- State.
+- Business description.
+
+When the logo is uploaded or changed, automatically trigger the logo colour analysis and theme generation process.
+
+### B. Account Settings
+
+- Account email.
+- User profile.
+- Session information.
+- Sign out.
+
+### C. Business Management
+
+- Create another business.
+- Edit business information.
+- Switch businesses.
+- Manage memberships.
+- Manage staff and permissions.
+
+### D. WhatsApp Business
+
+- Connect Meta account.
+- WhatsApp Business Account ID.
+- Phone Number ID.
+- Connection status.
+- Webhook configuration.
+- API permissions.
+- Disconnect account.
+
+### E. AI and Reply Preferences
+
+- Default reply tone.
+- Friendly.
+- Professional.
+- Short.
+- Custom brand voice.
+- Business-specific instructions.
+- AI credit usage.
+
+### F. Payment Settings
+
+- Bank name.
+- Account name.
+- Account number.
+- Preferred payment methods.
+- Bank transfer.
+- Cash.
+- POS.
+- Pay on Delivery.
+
+Handle sensitive payment information appropriately.
+
+### G. Delivery Settings
+
+- Delivery areas.
+- Delivery rates.
+- Estimated delivery times.
+- Available couriers.
+- Default delivery instructions.
+
+### H. Quick Replies
+
+Manage saved templates.
+
+### I. Appearance and Branding
+
+Provide:
+
+- Light mode.
+- Dark mode.
+- System default.
+- Default ReplyPilot theme.
+- Automatic logo-based theme.
+- Manual customisation.
+- Primary colour selection.
+- Secondary colour selection.
+- Accent colour selection.
+- Live theme preview.
+- Reset to default.
+
+Show the uploaded business logo and generated colour palette.
+
+Allow owners to regenerate their palette when changing logos.
+
+Persist appearance settings separately for each business.
+
+### J. Notifications
+
+Allow preferences for:
+
+- Low-stock alerts.
+- Overdue payment alerts.
+- Follow-up reminders.
+- New customer enquiries.
+- New orders.
+- Rider remittance alerts.
+
+### K. Data and Privacy
+
+- Export business data.
+- Download backups.
+- Delete business data.
+- Account deletion.
+- Privacy information.
+
+Settings must persist across sessions and devices.
+
+Use cloud storage for business-critical settings. Local storage may be used for temporary presentation state and offline convenience, but never as the only storage for important business records.
+
+---
+
+# 21. PROFIT TRACKING AND BUSINESS ANALYTICS
+
+Implement profit analysis using:
+
+- Selling prices.
+- Actual product cost prices.
+- Product quantities.
+- Discounts.
+- Delivery expenses.
+- Recorded transaction costs.
+
+Distinguish between:
+
+- Revenue.
+- Money collected.
+- Outstanding payments.
+- Product costs.
+- Delivery expenses.
+- Gross profit.
+- Estimated net profit.
+
+Never treat outstanding payments as collected cash.
+
+When cost information is incomplete, label figures as estimates or incomplete.
+
+Connect relevant data to Dashboard and reports.
+
+---
+
+# 22. PUBLIC ORDER TRACKING
+
+Every order containing delivery information should be capable of generating a secure public tracking link.
+
+Customers can open it without signing in.
+
+Display:
+
+- Business name.
+- Business logo.
+- Order number.
+- Delivery status.
+- Courier.
+- Tracking number.
+- Estimated delivery information where available.
+- Delivery progress.
+
+Never expose:
+
+- Internal business notes.
+- Unnecessary staff details.
+- Private account information.
+- Payment credentials.
+- Unnecessary customer information.
+
+Use unique, difficult-to-guess tracking tokens and validate access server-side.
+
+---
+
+# 23. DATABASE AND BACKEND ARCHITECTURE
+
+Use a maintainable full-stack architecture.
+
+### Recommended technology
+
+Frontend:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide icons.
+- Reusable responsive components.
+- Proper routing.
+
+Backend:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions or another secure server-side execution environment supported by the project.
+
+AI:
+
+- Gemini API through secure server-side calls.
+- Configurable AI provider adapter.
+
+Inspect Google AI Studio's actual runtime capabilities before choosing implementation details.
+
+Do not weaken security or functionality to accommodate limitations.
+
+### Suggested data organisation
+
+Create a properly structured data model covering:
+
+- users
+- businesses
+- business_memberships
+- staff_invitations
+- conversations
+- messages
+- customers
+- social_accounts
+- leads
+- lead_stage_history
+- orders
+- order_items
+- payments
+- refunds
+- products
+- stock_movements
+- riders
+- deliveries
+- rider_transactions
+- followups
+- quick_replies
+- business_settings
+- ai_usage
+- ai_credit_balances
+- notifications
+- integrations
+- audit_logs
+
+Store branding information, including:
+
+- business_logo_url
+- brand_primary_color
+- brand_secondary_color
+- brand_accent_color
+- generated_brand_palette
+- branding_mode
+- theme_mode
+
+Use consistent ownership relationships and timestamps.
+
+Use unique identifiers, validation, pagination and efficient database queries.
+
+### Multi-tenant security
+
+Every business record must be associated with the correct business.
+
+Implement Firestore security rules and server-side authorisation.
+
+Users may access only businesses where they have authorised membership.
+
+Enforce staff permissions on the backend.
+
+Public catalogue and tracking access must expose only approved fields.
+
+Never rely on frontend-only security.
+
+### Financial and inventory integrity
+
+Use atomic server-side operations for:
+
+- Payment recording.
+- Payment corrections.
+- Stock deductions.
+- Stock restoration.
+- Rider remittances.
+- AI credit deductions.
+- Order completion.
+
+Maintain auditable transaction histories.
+
+Use idempotency keys or equivalent safeguards.
+
+Never directly edit calculated balances when underlying transactions should determine them.
+
+### Data migration
+
+If existing browser data or local application data exists, implement a one-time migration after authentication.
+
+The migration must:
+
+1. Identify available legacy records.
+2. Validate records.
+3. Associate them with the correct business.
+4. Preserve relationships.
+5. Avoid duplicates.
+6. Avoid overwriting newer cloud records.
+7. Record migration status.
+8. Support safe retries.
+
+Never delete original data before successful migration and verification.
+
+---
+
+# 24. RESPONSIVE DESIGN
+
+The entire application must work across:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+
+### Desktop
+
+- Persistent collapsible sidebar.
+- Reference-matching layouts.
+- Appropriate content widths.
+
+### Tablet
+
+- Adaptable navigation.
+- Responsive cards.
+- Usable forms and tables.
+
+### Mobile
+
+- Compact navigation.
+- No horizontal page overflow.
+- Responsive cards.
+- Mobile-friendly forms.
+- Scrollable tables or card alternatives.
+- Accessible Inbox conversation switching.
+- Readable charts.
+- Touch-friendly controls.
+
+Preserve ReplyPilot's design language and business-specific branding at every screen size.
+
+---
+
+# 25. FUNCTIONALITY, QUALITY AND USER EXPERIENCE
+
+Mandatory requirements:
+
+- Every button must perform its advertised action.
+- Every form must validate and save data.
+- Every navigation link must work.
+- Search must search real records.
+- Filters must filter real records.
+- Sorting must use actual record values.
+- Charts must use actual database data.
+- Financial figures must calculate correctly.
+- Customer balances must reflect payment transactions.
+- Stock quantities must remain accurate.
+- Rider balances must reconcile.
+- AI credits must be enforced.
+- Records must persist after browser refresh.
+- Data must synchronise across devices.
+- Permissions must be respected.
+- Theme preferences must persist.
+- Logo-based branding must persist.
+- Empty states must be informative.
+- Loading states must exist.
+- Errors must be handled clearly.
+- Success notifications must reflect successful operations.
+- Destructive actions must use confirmation dialogs.
+- Forms must prevent invalid data.
+
+Never use fake production analytics.
+
+Never create nonfunctional integrations.
+
+Never expose secret keys.
+
+Never use decorative controls as substitutes for working features.
+
+For integrations requiring credentials, implement the actual architecture and clearly identify the missing credentials or approvals.
+
+---
+
+# 26. SECURITY AND RELIABILITY
+
+Implement:
+
+- Secure authentication.
+- Multi-tenant data isolation.
+- Server-side authorisation.
+- Input validation.
+- Protected environment variables.
+- Secure file upload validation.
+- Safe error handling.
+- Rate limiting where appropriate.
+- Webhook verification.
+- Audit logs.
+- Protection against duplicate financial and inventory operations.
+
+Treat customer records, business finances and credentials as private information.
+
+Do not expose private records in publicly accessible database paths.
+
+Do not expose integration secrets to the browser.
+
+Never trust frontend-supplied values for financial calculations.
+
+Use server-verified ownership and permissions before sensitive operations.
+
+Validate uploaded logos and images before processing them.
+
+Ensure image processing cannot expose private files or execute untrusted content.
+
+---
+
+# 27. DEVELOPMENT WORKFLOW — BUILD IN STAGES
+
+Do not create a large collection of shallow, incomplete pages in one generation.
+
+Build the actual application systematically.
+
+## STAGE 1 — PROJECT INSPECTION AND VISUAL FOUNDATION
+
+- Inspect current Google AI Studio project.
+- Identify existing code, dependencies, routes and architecture.
+- Inspect reference screenshots.
+- Establish design tokens.
+- Build shared application shell.
+- Recreate sidebar.
+- Implement responsive navigation.
+- Implement theme infrastructure.
+- Implement logo-based branding infrastructure.
+- Rebuild Dashboard to match its screenshot.
+- Rebuild Inbox to match its screenshot.
+
+## STAGE 2 — AUTHENTICATION AND CORE DATA
+
+- Implement Firebase Authentication.
+- Implement onboarding.
+- Implement business logo upload.
+- Implement automatic logo colour extraction.
+- Implement generated theme preview and approval.
+- Set up Firestore.
+- Implement business ownership.
+- Implement business switching.
+- Implement staff accounts and permissions.
+- Implement cloud persistence and data migration.
+
+## STAGE 3 — CUSTOMERS, LEADS AND FOLLOW-UPS
+
+- Implement customer management.
+- Implement detailed customer profiles.
+- Implement leads and lead stages.
+- Connect leads to customers and conversations.
+- Implement follow-ups.
+- Implement Quick Replies.
+
+## STAGE 4 — INVENTORY AND ORDERS
+
+- Implement product management.
+- Implement stock movement records.
+- Implement order management.
+- Implement payment records.
+- Implement transactional stock deductions and restoration.
+- Implement invoice and receipt generation.
+- Implement public stock catalogues.
+
+## STAGE 5 — DELIVERY AND FINANCIAL MANAGEMENT
+
+- Implement Rider Ledger.
+- Implement delivery management.
+- Implement cash collection and remittance calculations.
+- Implement public order tracking.
+- Implement profit tracking.
+- Implement financial reporting.
+
+## STAGE 6 — AI AND EXTERNAL INTEGRATIONS
+
+- Implement Gemini integration.
+- Implement AI Drafter.
+- Implement buying-intent analysis.
+- Implement AI credit management.
+- Implement WhatsApp Cloud API architecture.
+- Implement authorised message sending and receiving.
+- Prepare Instagram and TikTok integration architecture.
+- Implement WhatsApp automation controls.
+
+## STAGE 7 — PRICING AND SETTINGS
+
+- Implement Pricing.
+- Implement plan management during beta.
+- Implement complete business settings.
+- Implement account settings.
+- Implement staff management.
+- Implement notification preferences.
+- Implement export and backup tools.
+- Implement branding customisation.
+
+## STAGE 8 — TESTING AND REFINEMENT
+
+Test:
+
+- Authentication.
+- Business isolation.
+- Staff permissions.
+- Data persistence.
+- Mobile and desktop layouts.
+- Navigation.
+- Forms.
+- Search and filters.
+- Financial calculations.
+- Inventory calculations.
+- Payment recording.
+- Rider remittance.
+- AI credit limits.
+- Public page privacy.
+- Integration connection states.
+- Logo colour extraction.
+- Theme generation.
+- Theme persistence.
+- Multi-business branding.
+- Light and dark mode.
+- Colour accessibility.
+
+Fix:
+
+- TypeScript errors.
+- Broken routes.
+- Missing imports.
+- Runtime errors.
+- Dead controls.
+- Inconsistent layouts.
+- Incorrect financial calculations.
+- Incorrect branding behaviour.
+
+Do not sacrifice working functionality to make the application look complete.
+
+---
+
+# 28. REQUIRED ACCEPTANCE TESTS
+
+Before considering the application complete, verify these workflows.
+
+### Authentication
+
+A new user can register, complete onboarding and reach their dashboard.
+
+An existing user can sign in and access existing business records.
+
+A user cannot access another business's private records.
+
+### Business management
+
+An owner can create multiple businesses and switch between them without mixing data.
+
+Staff permissions prevent unauthorised access.
+
+### Branding
+
+A new business can upload its logo during onboarding.
+
+ReplyPilot detects its dominant colours and generates a complementary theme.
+
+The owner can preview and approve the theme.
+
+The theme is applied consistently throughout the workspace.
+
+Changing the logo allows the owner to regenerate the palette.
+
+Switching businesses loads the correct business-specific logo and colours.
+
+Changing one business's theme does not affect another.
+
+Light and dark modes work with generated colours.
+
+Text and controls maintain accessible contrast.
+
+The original forest-green theme remains available.
+
+### Inbox
+
+A user can create a conversation, open it, search it, add messages, change status and insert Quick Replies.
+
+A disconnected WhatsApp integration must not pretend that a message was delivered.
+
+### AI
+
+A user can generate, edit and copy a reply.
+
+AI uses relevant business context.
+
+AI does not invent stock availability, prices or discounts.
+
+AI credit usage is accurate and cannot be exceeded through concurrent requests.
+
+### Customers and leads
+
+A lead can be linked to an existing customer.
+
+Customer order and payment history is accurate.
+
+Balances recalculate when payments are recorded.
+
+### Orders and inventory
+
+Creating an order does not accidentally deduct stock.
+
+Completing an order deducts inventory once.
+
+Repeated completion requests do not deduct stock twice.
+
+Reopening a completed order restores stock once.
+
+Deleting a completed order restores stock once.
+
+Editing a completed order updates stock correctly.
+
+### Payments
+
+Partial payments update balances correctly.
+
+Multiple payments are recorded separately.
+
+Refunds are represented correctly.
+
+Sales value and actual collections remain distinct.
+
+### Rider Ledger
+
+Cash collected by a rider increases held-cash balance.
+
+Recording a remittance reduces the amount held.
+
+Partial remittances work correctly.
+
+Rider balances reconcile.
+
+### Public pages
+
+Public stock pages never expose exact inventory quantities.
+
+Public tracking pages do not expose private records.
+
+### Dashboard
+
+Dashboard statistics update when underlying records change.
+
+Charts and filters work.
+
+Dashboard cards navigate correctly.
+
+### Persistence
+
+Important business information survives browser refresh and synchronises across devices.
+
+---
+
+# 29. FINAL DELIVERY REQUIREMENTS
+
+At the end of development, provide a technical handover covering:
+
+1. Features fully implemented.
+2. Features partially implemented.
+3. Database structure and configuration.
+4. Firebase configuration required.
+5. Environment variables required.
+6. Gemini API configuration required.
+7. Meta WhatsApp credentials and permissions required.
+8. Other external integrations requiring authorisation.
+9. Deployment requirements.
+10. Tests performed.
+11. Known issues.
+12. Unfinished functionality.
+
+Do not claim a feature is complete if it is only a mockup or interface.
+
+Distinguish between:
+
+- Fully functional.
+- Implemented but awaiting credentials.
+- Partially implemented.
+- Not yet implemented.
+
+Do not claim production readiness until security, integration and acceptance tests have actually been completed.
+
+---
+
+# 30. FINAL INSTRUCTION — START BUILDING
+
+Start by inspecting the current Google AI Studio project and supplied ReplyPilot reference materials.
+
+Establish the exact visual foundation before building additional pages.
+
+Prioritise the original Dashboard and Inbox screenshots.
+
+Preserve the existing brand identity.
+
+Implement actual application functionality rather than visual demonstrations.
+
+Use reusable components, clean architecture and secure backend operations.
+
+Implement the logo-based dynamic branding system as a core application feature, not as a decorative afterthought.
+
+When additional screenshots are provided, refine the relevant existing page without unnecessarily changing the rest of the application.
+
+If the full application exceeds one generation or implementation session, continue in structured stages.
+
+Preserve existing working architecture and code.
+
+Never discard completed functionality simply to generate the next stage.
+
+Do not stop after producing a project plan.
+
+Do not stop after building a static prototype.
+
+Do not replace the original ReplyPilot application with an unrelated SaaS template.
+
+**THE FINAL GOAL IS TO DELIVER REPLYPILOT 2.0: A FAITHFUL, FULLY FUNCTIONAL, PROFESSIONAL BUSINESS MANAGEMENT AND AI SALES PLATFORM THAT REPLACES MY EXISTING ZITE APPLICATION.**
+
+It must look like ReplyPilot, behave like ReplyPilot and preserve the original business experience while adding the complete functionality described in this specification.
+
+**Begin with project inspection, visual analysis, the shared application shell, the Dashboard and the Inbox. Then proceed through the remaining stages without abandoning the working implementation.**
+
+# REPLYPILOT 2.0 — REFURBISHMENT, FEATURE EXPANSION AND QA ADDENDUM
+
+This addendum extends the original Master Build Prompt. Treat the original prompt and this addendum as one specification. The original prompt remains authoritative for existing product requirements; this addendum adds the selected features, refinement rules, visual exclusions and mandatory testing. Do not remove, replace or silently downgrade any original requirement.
+
+## Visual source of truth and screenshot fidelity
+
+Use the ReplyPilot screenshots supplied by the owner as the primary visual source for the existing application. Inspect every available screenshot before changing its corresponding page. The screenshots are references for the actual product, not inspiration for a generic CRM. Recreate their layout, spacing, proportions, component placement, typography, colour relationships, sidebar, navigation, cards, charts, controls and page hierarchy as closely as possible.
+
+The original screenshots of Dashboard, Inbox, AI Drafter, Customers and Leads must guide those pages. Use the existing Zite application at https://replypilot.zite.so/ when accessible, but do not claim to have inspected it if access fails. If a reference screenshot is missing or unreadable, ask for that screenshot or clearly identify the missing reference; do not invent a replacement layout and describe it as an exact match.
+
+Rebuild the interface with functional components. Never place screenshots as static page backgrounds or use them as a substitute for working UI. Preserve the existing design system and page composition. Improve usability and consistency without an unrequested redesign.
+
+## Refurbishment quality rules
+
+Deliver a refined, polished version of the existing ReplyPilot product, not a trendy template. Keep the visual language restrained, purposeful, clear and business-focused. Maintain the forest-green identity, but use neutral white or light-grey page backgrounds rather than cream or beige. Keep cards where they exist in the reference design, but do not put every section or element inside a card. Use open layouts, clear alignment and intentional whitespace.
+
+For existing screenshot-matched pages, preserve the screenshot's layout and visual character while removing any directly listed prohibited styling device where it conflicts with the owner's explicit preferences. For newly designed pages, landing sections, feature pages, empty states and refreshed components, apply every rule below strictly.
+
+### Explicit visual and copy exclusions
+
+Do not use any of the following in the interface, product marketing, headings, feature sections or decorative design:
+
+- An arrow icon on every button. Use arrows only when they communicate navigation or a specific action.
+- Decorative little dots between words or phrases.
+- Excessive eyebrow text above headings.
+- Cream, beige or yellow-tinted page backgrounds.
+- A single italicised word used as a headline styling gimmick.
+- Sparkle icons or sparkle-based decoration.
+- Putting every element or section inside a card.
+- The word “quiet” in user-facing copy.
+- Numbered sections in user-facing page design or marketing layouts.
+- Pulsing green dots as status decoration.
+- Blurry glow effects behind hero sections.
+- Instrument Serif.
+- Decorative coloured left borders on cards or sections.
+- Three icon cards arranged in a row as a default feature-section pattern.
+- Pills or badges placed above the main headline as a default hero pattern.
+- The word “real” in user-facing marketing copy.
+- Made-up statistics, fabricated customer counts, invented testimonials or unsupported performance claims.
+- Choppy two-word sentences used as a design or copywriting gimmick.
+- Sections that fade in or fade out on scroll.
+- Dithering, grain or noisy pixel effects.
+
+Use Inter or the existing approved sans-serif typeface. Use clear headings, complete natural sentences, purposeful buttons and meaningful iconography. Do not replace these exclusions with another overused design trend.
+
+## Mobile experience refurbishment
+
+The current mobile interface has been described as cramped and squashed. Fix the responsive experience across every existing and newly added page. Do not merely scale down desktop layouts.
+
+At mobile sizes, use appropriate single-column layouts, compact but readable navigation, comfortable touch targets, responsive tables or list alternatives, properly sized dialogs, and an Inbox layout that prioritises the conversation. Avoid horizontal overflow, clipped controls, overlapping content, narrow cards, tiny text and excessive nested containers.
+
+Test at narrow phone, standard phone, tablet and desktop widths. Verify each route, not only the Dashboard.
+
+## New selected feature: website chat widget
+
+Create a deployable website chat widget that a business can add to its own website using a generated embed snippet or supported installation method. The widget must be connected to the ReplyPilot backend, not a dashboard-only demonstration.
+
+Provide business-controlled settings for widget appearance, welcome message, business hours, AI availability, contact fields and handover behaviour. Use the business's approved logo and theme while keeping the widget legible and unobtrusive.
+
+Support visitor conversations, message history, lead capture, customer identification where available, conversation creation in the ReplyPilot Inbox, and escalation to staff. Persist widget conversations and link them to an existing customer when a reliable match exists; otherwise create a lead or visitor record without creating avoidable duplicates.
+
+Generate a unique widget installation key or site configuration for each business. Validate allowed website domains where appropriate. Protect the endpoint against abuse, spam and unauthorised access. Do not expose private business data or secret API credentials in the embed code.
+
+## Live website visitors
+
+Implement visitor presence and page activity using a lightweight website script and a backend session service. Show active sessions, current or recently viewed pages, session start time, available referral/source information and whether the visitor has started a conversation. Use privacy-conscious identifiers and retention settings.
+
+Do not identify an anonymous visitor by guessing their identity. Clearly distinguish anonymous sessions from known customers. Avoid collecting sensitive browsing information. The visitor list must update from stored session events or a supported real-time service, not fabricated sample data.
+
+## Staff availability, leave and assignment
+
+Add staff availability management to the existing staff and settings workflows. Support working hours, availability status, planned leave, temporary unavailability and assignment eligibility. Store timezone-aware schedules and handle business-local time correctly.
+
+Implement smart conversion assignment for incoming website chats, WhatsApp conversations and leads. Assignment rules may consider staff availability, current workload, skill or business-defined category, lead priority, buying intent and existing customer ownership. Provide a clear manual override for authorised managers.
+
+When no eligible staff member is available, retain the conversation or lead in an unassigned/offline queue and capture the enquiry. Do not silently drop it or assign it to someone on leave. Record assignment history and notify the appropriate staff when follow-up becomes possible.
+
+## Offline lead capture
+
+When the business is closed or staff are unavailable, the website widget must still collect enquiries through a configured offline form. Capture only the fields the business has enabled, such as name, contact method, enquiry and consent. Save the lead to the database, record source and timestamp, and make it visible in the Inbox or Leads module. Show a clear submission confirmation only after the backend confirms that the enquiry was saved.
+
+## Chatbot-to-staff handover
+
+Implement an explicit conversation handover state machine. Handover can be triggered by a customer requesting staff, an AI uncertainty or escalation rule, a sensitive/complex enquiry, or a business-defined condition.
+
+When handover occurs, stop conflicting automated responses, assign the conversation according to availability rules, preserve the full conversation context, and provide a concise internal handover summary. Staff must be able to take ownership, return the conversation to AI-assisted handling, or close it. Record the event and responsible staff member. Never let the AI continue sending messages after a human has taken control unless the business deliberately enables a safe assist mode.
+
+## Website-to-WhatsApp continuation
+
+Support the intended workflow in which a website visitor can choose to continue a conversation through WhatsApp after the business has connected an approved WhatsApp Business integration. Link the website conversation and WhatsApp identity when the customer authorises the transition and the integration supports it. Preserve context and avoid duplicate customer profiles.
+
+Do not claim that a website conversation automatically transfers to WhatsApp without a configured integration, customer action where required, and successful API operation. Provide a clear setup-required state when credentials, Meta configuration, templates or permissions are missing.
+
+## Cart recovery
+
+Implement cart and unfinished-order recovery connected to Products, Customers, Orders, Inbox, Follow-ups and analytics. Track cart contents, customer association where available, last activity, recovery eligibility, recovery status and eventual order conversion.
+
+Provide a recovery queue, filters, AI-assisted editable message drafts, scheduled follow-up and recovery outcome tracking. Respect communication consent, WhatsApp messaging rules, business hours and frequency limits. Prevent duplicate recovery attempts and do not send messages without the required integration and permissions. A recovered cart must link to the resulting order and update analytics from the underlying records.
+
+## Customer order portal
+
+Create a secure customer-facing portal or secure order lookup experience. Customers may view only their own orders and the information permitted by the business: order status, items, payment status, invoices/receipts, delivery information and tracking links.
+
+Use secure authentication or expiring, unguessable access tokens with appropriate rate limits. Do not expose sequential private IDs or allow customers to enumerate orders. Ensure portal updates reflect the same order records used by the business dashboard.
+
+## Bookings and appointments
+
+Add bookings for service-based businesses. Support services, duration, availability, staff assignment, customer details, booking status, rescheduling, cancellation, reminders and booking history. Prevent double booking using server-side validation and transactional reservation logic. Respect staff working hours and leave. Link bookings to customers and conversations, and display them in the appropriate business calendar or booking list.
+
+## Analytics and conversion reporting
+
+Add analytics for website visitors, chat engagement, lead capture, lead conversion, conversation conversion, staff assignment, cart recovery, bookings and sales. Build metrics from persisted records and event definitions. Document each metric's calculation and date range.
+
+Never create made-up stats, sample charts that look like production data, fake conversion percentages or fabricated activity. For an empty business, show a useful empty state and explain what data will appear after usage. Distinguish visitors, leads, orders, revenue, payments received and profit. Do not equate revenue with profit.
+
+## Additional product features to integrate
+
+Preserve and connect the following product improvements from the ReplyPilot roadmap where they are included in the original specification or prior selected scope: AI Sales Coach, Smart Follow-up Scheduler, AI Business Report Generator, business knowledge base and business memory, shareable product catalogue, visual sales pipeline, quotes and invoices, delivery management, support tickets, customer campaigns, returns and refunds, product bundles, customer loyalty, referral management, supplier management, purchase orders, duplicate customer detection, customer satisfaction and review management, business goals and profit tracking.
+
+Implement these according to dependency and priority. Do not create isolated mock pages. Each feature must use the shared customer, product, order, staff and business records as appropriate.
+
+## Feature delivery and implementation order
+
+Implement in controlled phases, retaining a working application after each phase.
+
+**First delivery:** inspect and preserve the existing project; apply screenshot fidelity; fix mobile responsiveness; stabilise the shared application shell; upgrade the central Inbox; implement website chat and persistent lead capture; implement staff handover and smart assignment.
+
+**Second delivery:** staff availability and leave; live website visitors; website-to-WhatsApp continuation; cart recovery; customer order portal; bookings.
+
+**Third delivery:** analytics and conversion reporting; remaining selected product improvements; integration hardening; final regression and security testing.
+
+Do not begin a later phase while critical defects in the current phase remain. If the build environment has context or prompt limits, maintain a written implementation checklist and continue from the last verified checkpoint. Do not omit requirements silently to fit a prompt limit.
+
+## Mandatory feature testing and acceptance criteria
+
+Every feature must be tested after implementation. A visual element alone does not count as completion. Use a test checklist and report results honestly.
+
+### Functional tests
+
+Test every button, link, menu, form, input, filter, search, dialog, status control, navigation route and CRUD operation. Verify validation, loading, success and error states. Confirm each action performs the labelled operation.
+
+### Persistence tests
+
+Create, edit, refresh, sign out/in and verify persistence for customers, leads, orders, products, stock, conversations, messages, staff, availability, assignments, follow-ups, carts, bookings, settings, themes and analytics events. Verify cloud synchronisation where configured. Check that failed operations do not leave partial or inconsistent records.
+
+### Workflow integration tests
+
+Test end-to-end paths, including:
+
+- Website visitor → widget conversation → lead capture → Inbox → staff assignment → customer conversion → order → payment record → delivery → follow-up.
+- Visitor offline → enquiry saved → staff returns → lead assigned → customer contacted.
+- Customer requests human support → AI handover → staff takes ownership → staff resolves → conversation closes or returns to AI-assisted mode.
+- Cart abandoned → eligible recovery queued → message draft reviewed or sent through configured channel → customer returns → order created → recovery attribution updated.
+- Customer opens order portal → sees only their own order → status/payment/delivery updates reflect current records.
+- Customer books a service → slot is reserved → conflicting booking is rejected → reschedule/cancel updates availability.
+- Staff takes leave → new assignment excludes that staff member → unassigned queue retains enquiries.
+
+### Mobile and responsive tests
+
+Test all existing and new pages at narrow mobile, standard mobile, tablet and desktop widths. Check horizontal overflow, overlapping components, clipped text, card compression, dialog overflow, navigation, tables, forms, touch targets and Inbox usability. Fix each discovered issue and retest.
+
+### Security and privacy tests
+
+Verify business data isolation, role permissions, customer order privacy, secure widget configuration, authentication, server-side validation, secret handling, webhook verification, rate limiting and consent requirements. Attempt to access another business's or customer's records and confirm access is denied.
+
+### Integration tests
+
+For WhatsApp, email, payments, analytics, website installation and other external services, test only when credentials and configuration are available. If unavailable, test the setup-required state and clearly mark the integration as awaiting credentials. Never simulate a successful connection or delivery.
+
+### Regression tests
+
+After each phase, retest existing Dashboard, Inbox, AI Drafter, Customers, Leads, Orders, Stock, Rider Ledger, Follow-ups, Pricing, Settings, business switching, permissions, theme switching and existing workflows. New features must not break previously working functionality.
+
+## Required completion report
+
+For each phase, report:
+
+- Features implemented and verified.
+- Tests performed and pass/fail results.
+- Bugs discovered and fixes applied.
+- Features implemented but awaiting external credentials.
+- Features requiring installation or configuration on the customer's website.
+- Features not implemented or still needing testing.
+- Known limitations and the next verified checkpoint.
+
+Do not mark a feature complete because a page or button exists. Do not claim tests passed unless they were actually executed. Do not fabricate integrations, analytics, visitors, messages, payments, bookings, testimonials or business activity.
+
+## Final instruction
+
+Use the original Master Build Prompt and this addendum together. Match the supplied ReplyPilot screenshots as closely as possible, refurbish the application with the owner's explicit design exclusions, implement the selected new features with persistent backend workflows, and test the complete product in phases. Preserve the existing product and its working functionality throughout the migration.

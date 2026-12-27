@@ -1,0 +1,6 @@
+{
+  "name": "ReplyPilot",
+  "description": "AI-powered WhatsApp sales assistant and business management platform for Nigerian small businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
